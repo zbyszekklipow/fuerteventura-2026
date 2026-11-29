@@ -1,39 +1,252 @@
+
 'use strict';
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initial={checked:{},visited:{},favorites:{},expenses:[],notes:{},budget:450};
-let storageOK=true;let state;try{state={...initial,...JSON.parse(localStorage.getItem('beyond-coast-v2')||'{}')}}catch(e){state={...initial};storageOK=false}
-function save(){try{localStorage.setItem('beyond-coast-v2',JSON.stringify(state));return true}catch(e){storageOK=false;toast('Nie udało się zapisać danych na urządzeniu.');return false}}
+function migrateState(){
+  let out={...initial};
+  try{
+    const v4=localStorage.getItem('beyond-coast-v4');
+    if(v4) return {...out,...JSON.parse(v4)};
+    const prev=localStorage.getItem('beyond-coast-v3');
+    if(prev){ out={...out,...JSON.parse(prev)}; localStorage.setItem('beyond-coast-v4',JSON.stringify(out)); }
+  }catch(e){}
+  return out;
+}
+let state=migrateState();
+let storageOK=true;
+function save(){try{localStorage.setItem('beyond-coast-v4',JSON.stringify(state));return true}catch(e){storageOK=false;toast('Nie udało się zapisać danych na urządzeniu.');return false}}
 function toast(t){const old=$('.toast');if(old)old.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=t;document.body.append(n);setTimeout(()=>n.remove(),2600)}
-const money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'EUR'}).format(n);
+const money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'EUR'}).format(n||0);
 const mapName=id=>places[id][0]+(id==='h'?'':', Fuerteventura, Spain');
 const mapLink=id=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapName(id));
 const routeLink=(ids,mode='driving')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(mapName(ids[0]))+'&destination='+encodeURIComponent(mapName(ids.at(-1)))+'&travelmode='+mode+(ids.length>2?'&waypoints='+ids.slice(1,-1).map(x=>encodeURIComponent(mapName(x))).join('%7C'):'');
-const ext=(url,text,cls='')=>`<a ${cls?`class="${cls}"`:''} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
-const label=d=>`${d.weekday} · ${String(d.id+7).padStart(2,'0')}.12`;
+const ext=(url,text,cls='')=>`<a ${cls?`class="${cls}"`:''} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const totalStops=days.reduce((a,d)=>a+d.stops.length,0);
 const countVisited=()=>days.reduce((a,d)=>a+d.stops.filter((_,i)=>state.visited[`${d.id}-${i}`]).length,0);
 const expTotal=()=>state.expenses.reduce((a,x)=>a+Number(x.amount||0),0);
-const image=(key,day=0)=>`<img class="art" src="art-${day}.svg" alt="" aria-hidden="true">${key&&photos[key]?`<img class="art remote" src="https://commons.wikimedia.org/wiki/Special:FilePath/${photos[key][0]}?width=900" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.remove()">`:''}`;
-const credit=key=>key&&photos[key]?`<small class="photo-credit">Zdjęcie (jeśli załadowane): ${ext('https://commons.wikimedia.org/wiki/File:'+photos[key][0],photos[key][1])} · kadrowanie CSS. Grafika zastępcza: ilustracja.</small>`:'';
-const pageHead=(k,h,p)=>`<header class="page-head"><div class="eyebrow">${k}</div><h1>${h}</h1><p class="muted">${p}</p></header>`;
-function localDate(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-function dayNow(){let date=localDate();return days.find(d=>d.date===date)}
-function countdown(){let n=Math.round((Date.parse('2026-12-08T00:00:00Z')-Date.parse(localDate()+'T00:00:00Z'))/86400000);return n>0?`${n} ${n===1?'dzień':'dni'} do road tripu`:dayNow()?`Dzień ${dayNow().id} z 6 · Fuerteventura`:'Nasza podróż · grudzień 2026'}
-function cards(){return `<div class="grid">${days.map(d=>`<a class="daycard" href="#dzien-${d.id}"><div class="daypic">${image(d.photo,d.id)}<strong>0${d.id}</strong></div><div class="daycard-content"><span class="mini">${label(d)}</span><h3>${d.title}</h3><span class="muted">${d.area}</span><span class="muted" style="margin-top:6px">${d.stops.filter((_,i)=>state.visited[`${d.id}-${i}`]).length}/${d.stops.length} punktów</span></div></a>`).join('')}</div>`}
-function start(){let d=dayNow()||days[0];return `<section class="hero">${image('cof',0)}<div class="hero-body"><span class="pill">08—13 GRUDNIA 2026</span><h1>Beyond<br>the Coast.</h1><p>Sześć dni. Dwoje podróżników. Jedna niezwykła wyspa.</p><a class="btn" href="#dzien-${d.id}">${dayNow()?'Plan na dziś':'Zaczynamy podróż'} →</a></div></section>${credit('cof')}<div class="stats"><div><strong>06</strong><small>dni z autem</small></div><div><strong>~620</strong><small>km trasy</small></div><div><strong>${countVisited()}/${totalStops}</strong><small>odwiedzone</small></div></div><section class="section"><div class="eyebrow">${countdown()}</div><div class="section-head"><h2>Nasza podróż</h2><a href="#plan">Pełny plan →</a></div>${cards()}</section><section class="section"><div class="panel"><div class="eyebrow">Nie przegap</div><h2 style="margin:8px 0">9 grudnia · Sotavento</h2><p>Prognozowana głębokość laguny 55 cm o 13:31. Bądźcie na miejscu ok. 12:15.</p><div class="actions" style="margin-top:12px"><a class="btn outline" href="#dzien-2">Zobacz dzień 02</a>${ext(links.tides,'Kalendarz pływów ↗','btn outline')}</div></div></section><div class="panel"><h3>Baza wypadowa</h3><p>001 Higos Beach Boutique · Costa Calma</p><p class="muted">Full Board Plus · auto CICAR 8–13.12</p><div class="actions" style="margin-top:12px">${ext(mapLink('h'),'Hotel w mapach ↗','btn outline')}<a class="btn outline" href="#info">Informacje praktyczne</a></div></div>`}
-function plan(){return pageHead('Roadbook / 01–06','Plan podróży','Wszystkie główne atrakcje zachowane. Dwa wyjazdy na północ, laguna 9 grudnia, zoo na zakończenie.')+cards()+`<div class="panel"><h3>Szacowany przebieg</h3><table class="table">${days.map(d=>`<tr><td>${label(d)}</td><td>${d.area.split(' · ')[1]}</td></tr>`).join('')}<tr><th>Łącznie</th><th>ok. 570–685 km</th></tr></table><p class="fine" style="margin-top:10px">Czasy i odległości orientacyjne, rejs i 4×4 nie są rezerwacjami. Plan można dopasować do pogody.</p></div>`}
-function stopHTML(d,s,i){let k=`${d.id}-${i}`;return `<article class="stop"><div class="stophead"><div class="stoptext"><small>${esc(s[1])}</small><h3>${esc(s[2])}</h3><p>${esc(s[3])}</p><div class="actions" style="justify-content:flex-start">${ext(mapLink(s[0]),'📍 Mapa miejsca ↗','btn small outline')}<label class="visited"><input type="checkbox" data-visit="${k}" ${state.visited[k]?'checked':''}> Odwiedzone</label></div></div><button class="star ${state.favorites[k]?'on':''}" data-fav="${k}" aria-label="Ulubione: ${esc(s[2])}" aria-pressed="${!!state.favorites[k]}">${state.favorites[k]?'♥':'♡'}</button></div></article>`}
-function day(id){let d=days[id-1];if(!d)return plan();let route=d.id===6?ext(routeLink(['h','cicar']),'Zwrot auta ↗','btn'):d.id===2?ext(routeLink(['h','ris','sot','h']),'Trasa laguny ↗','btn')+ext(routeLink(['h','par','h']),'La Pared ↗','btn outline'):d.id===1?ext(routeLink(['h','faro','concha','cot']),'Pętla A ↗','btn')+ext(routeLink(['cot','cal','dun','h']),'Pętla B ↗','btn outline'):d.id===4?ext(routeLink(['h','gui','bet','pen']),'Góry A ↗','btn')+ext(routeLink(['pen','paj','aju','h']),'Góry B ↗','btn outline'):ext(routeLink(d.route),'Otwórz trasę ↗','btn');return `<a class="back" href="#plan">← Wszystkie dni</a><section class="hero dayhero">${image(d.photo,d.id)}<div class="hero-body"><div class="eyebrow">DAY 0${d.id} / ${label(d)}</div><h1>${d.title}</h1><p>${d.summary}</p></div></section>${credit(d.photo)}<div class="metas"><span>${d.area}</span><span>🚗 ${d.drive}</span><span>🚶 ${d.walk}</span></div><div class="actions">${route}<a class="btn outline" href="#mapa">Mapa wyspy</a></div><div class="notice"><strong>Ważne</strong>${d.note}</div><div class="split"><section class="panel"><h3>Harmonogram · czas lokalny</h3><div class="timeline">${d.timeline.map(t=>`<div class="time">${t[0]}</div><div>${t[1]}</div>`).join('')}</div></section><section class="panel"><div class="row"><h3 style="margin:0">Miejsca do odkrycia</h3><small class="muted" id="visit-count">${d.stops.filter((_,i)=>state.visited[`${d.id}-${i}`]).length}/${d.stops.length}</small></div>${d.stops.map((s,i)=>stopHTML(d,s,i)).join('')}</section></div>${d.id===3?`<div class="panel links">${ext(links.lobos,'Nortour – prom ↗')}${ext(links.permit,'LobosPass – zezwolenie ↗')}</div>`:''}${d.id===5?`<div class="panel links">${ext(links.cofete,'Autobus terenowy 111 ↗')}</div>`:''}${d.id===6?`<div class="panel links">${ext(links.zoo,'Bilety do zoo ↗')}${ext(links.zoobus,'Oasis Bus ↗')}</div>`:''}<div class="panel"><h3>Notatki z dnia</h3><label class="fine" for="note">Zapisują się lokalnie na tym urządzeniu.</label><textarea id="note" data-note="${d.id}" placeholder="Nasze wspomnienia, pomysły, zdjęcia do zrobienia…">${esc(state.notes[d.id]||'')}</textarea></div><div class="nextprev">${d.id>1?`<a class="btn outline" href="#dzien-${d.id-1}">← Poprzedni</a>`:''}${d.id<6?`<a class="btn" href="#dzien-${d.id+1}">Następny →</a>`:`<a class="btn" href="#nasze">Nasze wspomnienia →</a>`}</div>`}
-function mapPage(){const x=lon=>36+(lon+14.52)*390, y=lat=>40+(28.80-lat)*600;let outline=[[28.76,-13.93],[28.73,-13.85],[28.69,-13.81],[28.58,-13.83],[28.48,-13.86],[28.42,-13.91],[28.29,-13.93],[28.24,-14.03],[28.21,-14.14],[28.16,-14.22],[28.13,-14.23],[28.08,-14.31],[28.05,-14.32],[28.03,-14.38],[28.05,-14.48],[28.12,-14.40],[28.19,-14.30],[28.28,-14.19],[28.36,-14.15],[28.43,-14.13],[28.54,-14.06],[28.64,-14.04],[28.70,-14.03],[28.74,-14.00]];const xy=([lat,lon])=>`${x(lon)},${y(lat)}`;let points=outline.map(xy).join(' ');let used=new Set();let dots=days.flatMap(d=>d.stops.map(s=>({id:s[0],d}))).filter(z=>{if(used.has(z.id))return false;used.add(z.id);return true});return pageHead('Explore / map','Mapa wyspy','Schemat regionów i punktów — nie mapa drogowa. Dotknij znacznika, aby zobaczyć plan dnia.')+`<div class="map"><svg viewBox="0 0 350 535" role="img" aria-label="Schemat Fuerteventury z punktami wycieczek"><defs><pattern id="waves" width="26" height="18" patternUnits="userSpaceOnUse"><path d="M0 9Q6 4 13 9T26 9" stroke="#b4d7da" fill="none" opacity=".55"/></pattern></defs><rect width="350" height="535" fill="#dcebed"/><rect width="350" height="535" fill="url(#waves)"/><polygon points="${points}" fill="#e5d5b6" stroke="#b8a88a" stroke-width="1.5"/><ellipse cx="${x(-13.825)}" cy="${y(28.75)}" rx="8" ry="14" fill="#e5d5b6" stroke="#b8a88a"/><text x="14" y="22" fill="#3e797d" font-size="10">ATLANTYK</text><text x="315" y="22" fill="#52796f" font-size="11">N ↑</text>${days.filter(d=>d.id!==6).map(d=>`<polyline points="${d.route.map(k=>xy(places[k].slice(1))).join(' ')}" fill="none" stroke="${d.color}" stroke-width="2.3" stroke-dasharray="5 5" opacity=".65"/>`).join('')}${dots.map(({id,d})=>`<a href="#dzien-${d.id}" aria-label="${esc(places[id][0])}"><title>${esc(places[id][0])}</title><circle cx="${x(places[id][2])}" cy="${y(places[id][1])}" r="10" fill="transparent"/><circle cx="${x(places[id][2])}" cy="${y(places[id][1])}" r="4.3" fill="${d.color}" stroke="white" stroke-width="1.4"/></a>`).join('')}<circle cx="${x(places.h[2])}" cy="${y(places.h[1])}" r="8" fill="#173e40" stroke="white" stroke-width="2"/><text x="${x(places.h[2])+13}" y="${y(places.h[1])+6}" font-size="12" font-weight="bold" fill="#173e40">HOTEL</text><text x="${x(-14.01)-55}" y="${y(28.685)+16}" font-size="10" fill="#173e40">El Cotillo</text><text x="${x(-13.86)+9}" y="${y(28.74)+14}" font-size="10" fill="#173e40">Corralejo</text><text x="${x(-14.06)+9}" y="${y(28.425)-3}" font-size="10" fill="#173e40">Betancuria</text><text x="${x(-14.39)-3}" y="${y(28.11)-13}" font-size="10" fill="#173e40">Cofete</text></svg></div><div class="map-legend">${days.map(d=>`<a href="#dzien-${d.id}" style="text-decoration:none"><i class="legend-dot" style="background:${d.color}"></i>0${d.id} ${d.title}</a>`).join('')}</div><p class="fine">Położenia są poglądowe; przerywane linie łączą regiony, nie pokazują przebiegu jezdni. Do nawigacji używaj linków Google Maps i omijaj nieutwardzone drogi.</p><div class="panel links"><h3>Najważniejsze punkty</h3>${ext(mapLink('h'),'Hotel Higos Beach ↗')}${ext(mapLink('cicar'),'CICAR Costa Calma ↗')}${ext(mapLink('port'),'Port Corralejo ↗')}${ext(mapLink('zoo'),'Oasis Wildlife ↗')}${ext(mapLink('mor'),'Morro Jable ↗')}</div>`}
-function our(){let checked=checklist.filter((_,i)=>state.checked[i]).length;let favorites=days.flatMap(d=>d.stops.map((s,i)=>({s,d,k:`${d.id}-${i}`}))).filter(z=>state.favorites[z.k]);return pageHead('Travel journal','Nasze','Postępy, ulubione miejsca, wspomnienia i wydatki — osobno na każdym urządzeniu.')+`<div class="panel"><div class="row"><h3>Odwiedzone miejsca</h3><b>${countVisited()}/${totalStops}</b></div><div class="progress"><i style="width:${100*countVisited()/totalStops}%"></i></div><a class="btn outline small" href="#plan">Przejdź do planu →</a></div><div class="split"><section class="panel"><div class="row"><h3 style="margin:0">Checklista przed wyjazdem</h3><b id="check-count">${checked}/${checklist.length}</b></div><div class="progress"><i id="check-progress" style="width:${checked/checklist.length*100}%"></i></div>${checklist.map((t,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${state.checked[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</section><section class="panel"><h3>Ulubione miejsca</h3>${favorites.length?favorites.map(z=>`<div class="stop row"><a href="#dzien-${z.d.id}">${esc(z.s[2])}</a><button class="star on" data-fav="${z.k}" aria-label="Usuń z ulubionych" aria-pressed="true">♥</button></div>`).join(''):'<p class="empty">Kliknij serce przy dowolnej atrakcji, żeby dodać ją tutaj.</p>'}<h3 style="margin-top:20px">Notatki z podróży</h3>${days.filter(d=>state.notes[d.id]?.trim()).map(d=>`<div class="stop"><a href="#dzien-${d.id}"><b>0${d.id} · ${d.title}</b></a><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(state.notes[d.id])}</p></div>`).join('')||'<p class="empty">Notatki dodasz w planie każdego dnia.</p>'}</section></div><section class="panel"><div class="eyebrow">Budżet / EUR</div><div class="row"><div><div class="money" id="exp-total">${money(expTotal())}</div><small class="muted">wydano</small></div><div style="text-align:right"><b id="budget-left">${money(state.budget-expTotal())}</b><small class="muted">pozostało</small></div></div><div class="progress"><i id="budget-progress" style="width:${Math.min(100,expTotal()/Math.max(1,state.budget)*100)}%"></i></div><div class="field"><label for="budget">Planowany budżet na dodatkowe wydatki (€)</label><input id="budget" type="number" min="0" max="100000" step="1" value="${esc(state.budget)}"></div><form id="expense-form"><div class="field"><label for="expense-name">Wydatek</label><input id="expense-name" maxlength="120" required placeholder="np. bilety na Lobos"></div><div class="field"><label for="expense-amount">Kwota (€)</label><input id="expense-amount" type="number" inputmode="decimal" step="0.01" min="0.01" max="100000" required placeholder="0,00"></div><button class="btn" type="submit">+ Dodaj wydatek</button></form><div style="margin-top:12px">${state.expenses.map((x,i)=>`<div class="expense"><div>${esc(x.name)}<small class="muted">${esc(x.date)}</small></div><b>${money(x.amount)}</b><button data-delete="${i}" aria-label="Usuń wydatek">×</button></div>`).join('')||'<p class="empty">Nie ma jeszcze wydatków.</p>'}</div></section><div class="panel"><h3>Kopia danych</h3><p class="fine">Dane nie synchronizują się automatycznie między telefonami. Można je przenieść ręcznie, eksportując plik i importując na drugim urządzeniu. Import zastępuje lokalne dane.</p><div class="actions" style="margin-top:12px"><button class="btn outline" id="export">Eksport JSON</button><button class="btn outline" id="import">Import JSON</button><input id="import-file" type="file" accept="application/json,.json" hidden style="display:none"></div></div>`}
-function info(){return pageHead('Travel essentials','Informacje','Wszystko, co potrzebne przed wyjazdem i w trasie.')+`<div class="panel"><h3>Higos Beach · Full Board Plus</h3><table class="table"><tr><td>Śniadanie</td><td>07:30–10:30</td></tr><tr><td>Obiad</td><td>13:30–15:00</td></tr><tr><td>Kolacja (zima)</td><td>18:00–20:00</td></tr></table><p style="margin:10px 0">Trzy posiłki, limitowane napoje do obiadu i kolacji. Opinie gości wskazują 2 napoje na osobę do każdego z tych posiłków, ale dokładny limit i zasady alkoholu wymagają potwierdzenia. Bary poza posiłkami nie są częścią FB+.</p><p class="fine">Zapytaj o lunch box na dni wycieczek. Godziny według wcześniejszej analizy oferty Itaki; sprawdź po przyjeździe.</p><div class="links">${ext(links.hotel,'Oficjalna strona hotelu ↗')}${ext(mapLink('h'),'Nawigacja do hotelu ↗')}</div></div><div class="panel"><h3>Laguna Sotavento · 8–13.12</h3><div class="tides">${[['08','35 cm','12:54'],['09','55 cm','13:31'],['10','35 cm','14:06'],['11','—',''],['12','—',''],['13','—','']].map(t=>`<div class="${t[0]==='09'?'best':''}">${t[0]}.12<b>${t[1]}</b>${t[2]||'brak prognozy'}</div>`).join('')}</div><p class="fine">Prognoza maksymalnej głębokości René Egli; brak wartości nie oznacza, że w lagunie na pewno nie będzie wody. Godziny lokalne.</p><div class="links">${ext(links.tides,'Kalendarz René Egli 2026 ↗')}</div></div><div class="panel"><h3>Samochód CICAR</h3><p>8–13 grudnia. Nie wjeżdżamy na drogi szutrowe bez pisemnej zgody dotyczącej umowy i ubezpieczenia. Cofete osobnym transportem. 8.12 święto; 13.12 oddaj auto rano przed zoo (godziny potwierdź).</p><div class="links">${ext(links.cicar,'CICAR – rezerwacje ↗')}${ext(links.cicarOffice,'Oddział Costa Calma ↗')}${ext(mapLink('cicar'),'Oddział w mapach ↗')}${ext('https://www.cicar.com/EN/view/condiciones_EN','Warunki najmu ↗')}</div></div><div class="panel"><h3>Rezerwacje i przydatne źródła</h3><div class="links">${ext(links.lobos,'Lobos · Nortour ↗')}${ext(links.permit,'LobosPass · zezwolenie ↗')}${ext(links.cofete,'Cofete · autobus 111 ↗')}${ext(links.zoo,'Oasis Wildlife · bilety ↗')}${ext(links.zoobus,'Oasis Bus · transport ↗')}${ext(links.video,'Film inspiracyjny · Poznaje Kraje ↗')}${ext('https://www.aemet.es/en/eltiempo/prediccion/municipios/pajara-id35015','AEMET · pogoda Pájara ↗')}${ext('https://www.windfinder.com/forecast/costa_calma','Wiatr · Costa Calma ↗')}</div></div><div class="panel"><h3>Prognoza pogody · Costa Calma</h3><p class="fine">Pobierana na żądanie z Open-Meteo. Jeśli daty wyjazdu są poza horyzontem prognozy, zobaczysz tylko dostępne dni.</p><button class="btn outline" id="weather" style="margin-top:12px">Pobierz prognozę</button><div id="weather-out" aria-live="polite"></div></div><div class="panel"><h3>Offline i bezpieczeństwo</h3><p>Po pierwszym uruchomieniu online zaczekaj na status „Offline: gotowe” i sprawdź tryb samolotowy. Plan, notatki i budżet działają bez sieci. Mapy Google, zdjęcia z Wikimedia, pogoda i rezerwacje wymagają internetu (mapy offline pobierz osobno).</p><p class="fine">Publiczna strona nie przechowuje rezerwacji ani danych osobowych na GitHubie. Nie publikuj w repozytorium prywatnych dokumentów. W nagłej sytuacji dzwoń pod <a href="tel:112">112</a>.</p><p class="fine">Wersja 2.0 · harmonogram z wcześniejszych ustaleń, szacunki i planowane godziny nie są potwierdzeniem rezerwacji.</p></div><div class="panel"><h3>Źródła fotografii</h3>${Object.keys(photos).map(credit).join('')}<p class="fine">Grafiki offline to ilustracje poglądowe, nie fotografie. Zewnętrzne zdjęcia mogą nie załadować się w zależności od połączenia i dostępności serwera.</p></div>`}
-function render(){const hash=location.hash.slice(1)||'start';const tab=hash.startsWith('dzien-')?'plan':hash;const pages={start,plan,mapa:mapPage,nasze:our,info};$('#app').innerHTML=hash.startsWith('dzien-')?day(Number(hash.split('-')[1])):(pages[hash]||start)();document.querySelectorAll('.bottom a').forEach(a=>{let active=a.dataset.tab===tab;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title='Beyond the Coast · '+(hash.startsWith('dzien-')?(days[Number(hash.split('-')[1])-1]?.title||'Plan'):'Fuerteventura');window.scrollTo(0,0)}
-function refreshKeep(){const y=window.scrollY;render();window.scrollTo(0,y)}
+const dayLabel=d=>`${d.weekday} · ${String(d.id+7).padStart(2,'0')}.12`;
+const localDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const dayNow=()=>days.find(d=>d.date===localDate());
+const countdown=()=>{const n=Math.round((Date.parse('2026-12-08T00:00:00Z')-Date.parse(localDate()+'T00:00:00Z'))/86400000);return n>0?`${n} dni do road tripu`:dayNow()?`Dzień ${dayNow().id} z 6`:'Wasz road trip po Fuerteventurze'};
+function render(){
+  const hash=(location.hash||'#start').replace(/^#/,'');
+  document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('active',a.dataset.tab===hash|| (hash.startsWith('dzien-')&&a.dataset.tab==='plan')));
+  const app=$('#app');
+  const m=hash.match(/^dzien-(\d)$/);
+  if(m) app.innerHTML=dayPage(+m[1]);
+  else if(hash==='plan') app.innerHTML=planPage();
+  else if(hash==='mapa') app.innerHTML=mapPage();
+  else if(hash==='nasze') app.innerHTML=ourPage();
+  else if(hash==='info') app.innerHTML=infoPage();
+  else app.innerHTML=startPage();
+  app.focus({preventScroll:true});
+}
+function pageHead(k,h,p){return `<header class="page-head"><div class="eyebrow">${esc(k)}</div><h1>${h}</h1><p class="muted">${p}</p></header>`}
+function progressMarkup(done,total){const pct=total?Math.round(done/total*100):0;return `<div class="progress-wrap"><div class="row"><strong>${done}/${total}</strong><span class="fine">${pct}% planu</span></div><div class="progress"><i style="width:${pct}%"></i></div></div>`}
+function dayCard(d){const visited=d.stops.filter((_,i)=>state.visited[`${d.id}-${i}`]).length; return `<a class="day-card" href="#dzien-${d.id}"><div class="day-cover" style="background:linear-gradient(135deg, ${d.color}, var(--sea))"><div class="eyebrow" style="color:#ffe9d0">Day 0${d.id}</div><div class="day-meta"><div class="day-number">0${d.id}</div><div class="chip">${dayLabel(d)}</div></div></div><div class="day-body"><h3>${esc(d.title)}</h3><p class="muted">${esc(d.summary)}</p><div class="day-tags"><span>${esc(d.area)}</span><span>${visited}/${d.stops.length} miejsc</span></div></div></a>`; }
+function startPage(){
+  const current=dayNow()||days[0];
+  const highlight=days[1];
+  return `
+    <section class="hero">
+      <img class="hero-media" src="hero-couple.png" alt="Wasze zdjęcie z wyprawy w słonecznym kanionie">
+      <div class="hero-content">
+        <div class="hero-topline">
+          <span class="chip">08–13 grudnia 2026</span>
+          <span class="chip">Costa Calma · Higos Beach</span>
+          <span class="chip">Klimat: Canary Slow Roadtrip</span>
+        </div>
+        <div class="eyebrow" style="color:#fff2db">${countdown()}</div>
+        <h1>Beyond<br>the Coast.</h1>
+        <p>Wasz osobisty przewodnik po Fuerteventurze w bardziej słonecznej, travelowej odsłonie: oceaniczny turkus, piaskowe beże, terracotta, zachody słońca i dużo pozytywnej energii.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#dzien-${current.id}">${dayNow()?'Plan na dziś':'Zaczynamy'} →</a>
+          <a class="btn secondary" href="#plan">Cały roadbook</a>
+        </div>
+        <div class="hero-personal">
+          <div class="hero-note"><strong>To jest Wasza aplikacja.</strong><span>Zdjęcie, favicon KZ i styl zostały dopracowane tak, by od razu czuć Fuerteventurę: słońce, pustynne skały, ocean i luz.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section kpi-grid">
+      <div class="kpi"><strong>06</strong><small>dni podróży</small></div>
+      <div class="kpi"><strong>~650</strong><small>km trasy</small></div>
+      <div class="kpi"><strong>${countVisited()}/${totalStops}</strong><small>odwiedzone miejsca</small></div>
+    </section>
+
+    <section class="section story-grid">
+      <div class="story-card panel">
+        <div class="eyebrow">Klimat aplikacji</div>
+        <h2>Travelowy, słoneczny, kanaryjski</h2>
+        <p class="muted" style="margin-top:10px">Zaproponowałem klimat butikowego travel guide'a: jasne tła jak piasek, akcenty terracotty jak klify Ajuy, turkus Atlantyku i bardziej emocjonalny, lifestylowy charakter.</p>
+        <div class="story-points">
+          <div class="point"><strong>Słońce & ocean</strong><span>ciepła kolorystyka i turkusowe akcenty</span></div>
+          <div class="point"><strong>Wasze zdjęcie</strong><span>na ekranie startowym i w klimacie wyspy</span></div>
+          <div class="point"><strong>KZ favicon</strong><span>bardziej osobisty znak aplikacji</span></div>
+          <div class="point"><strong>PWA na iPhone</strong><span>działa jak aplikacja po dodaniu do ekranu</span></div>
+        </div>
+      </div>
+      <div class="story-photo"><img src="couple-original.jpg" alt="Wasze oryginalne zdjęcie"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Roadbook 01–06</div>
+          <h2>Plan podróży</h2>
+        </div>
+        <a class="muted" href="#plan">Zobacz cały harmonogram →</a>
+      </div>
+      <div class="day-grid">${days.map(dayCard).join('')}</div>
+    </section>
+
+    <section class="section highlight-grid">
+      <div class="highlight-card panel">
+        <div class="eyebrow">Must see</div>
+        <h3>Sotavento</h3>
+        <p class="muted">Laguna 9 grudnia to Wasz najbardziej czuły moment planu. Warto być na miejscu przed 12:15.</p>
+        <div style="margin-top:14px">${ext(links.tides,'Kalendarz laguny ↗','btn ghost small')}</div>
+      </div>
+      <div class="highlight-card panel">
+        <div class="eyebrow">Dzień 01</div>
+        <h3>${esc(days[0].title)}</h3>
+        <p class="muted">Najpierw spokojne wejście w wyspę: odbiór auta, zoo, La Lajita i zachód słońca w La Pared.</p>
+        <div style="margin-top:14px"><a class="btn ghost small" href="#dzien-1">Otwórz dzień 01</a></div>
+      </div>
+      <div class="highlight-card panel">
+        <div class="eyebrow">Dzień 06</div>
+        <h3>${esc(days[5].title)}</h3>
+        <p class="muted">Spektakularny finał: Mirador de Cofete, Villa Winter i dzika plaża – bez ryzyka jazdy po szutrze autem z CICAR.</p>
+        <div style="margin-top:14px"><a class="btn ghost small" href="#dzien-6">Otwórz dzień 06</a></div>
+      </div>
+    </section>`;
+}
+function planPage(){
+  return pageHead('Roadbook / całość','Plan wyjazdu','Układ zachowuje wszystkie główne atrakcje i rozkłada energię wyjazdu od spokojnego wejścia w okolice hotelu po wyprawy w dalsze rejony wyspy.')+
+  `<div class="notice">Pierwszego dnia odbieracie auto i oswajacie okolicę. Kolejne dni ruszacie coraz śmielej w wyspę, ale bez rezygnowania z żadnej ważnej atrakcji.</div>
+   <section class="section day-grid">${days.map(dayCard).join('')}</section>
+   <section class="section panel"><h3>Szacowany przebieg</h3><table class="table">${days.map(d=>`<tr><td>${dayLabel(d)}</td><td>${d.area.split(' · ')[1]||d.area}</td></tr>`).join('')}<tr><th>Łącznie</th><th>ok. 595–710 km</th></tr></table><p class="fine" style="margin-top:10px">Odległości i czasy orientacyjne. Rejs, zoo i 4×4 do Cofete nadal wymagają potwierdzenia rezerwacji.</p></section>`;
+}
+function stopMarkup(day,s,i){ const key=`${day.id}-${i}`; return `<article class="stop"><div class="stop-head"><div class="stop-copy"><small>${esc(s[1])}</small><h3>${esc(s[2])}</h3><p>${esc(s[3])}</p><div class="stop-actions">${ext(mapLink(s[0]),'📍 Mapa miejsca ↗','btn ghost small')}<label class="visited"><input type="checkbox" data-visit="${key}" ${state.visited[key]?'checked':''}>Odwiedzone</label></div></div><button class="star ${state.favorites[key]?'on':''}" data-fav="${key}" aria-label="Ulubione" aria-pressed="${!!state.favorites[key]}">${state.favorites[key]?'♥':'♡'}</button></div></article>`; }
+function dayPage(id){ const d=days[id-1]; if(!d) return planPage(); const visited=d.stops.filter((_,i)=>state.visited[`${d.id}-${i}`]).length; const routeButtons=d.id===6?`${ext(routeLink(['h','cicar']),'Zwrot auta ↗','btn primary')}${ext(links.cofeteTour,'Wycieczka 4×4 ↗','btn ghost')}`:d.id===1?`${ext(routeLink(['h','cicar','zoo','laj']),'CICAR, zoo, La Lajita ↗','btn primary')}${ext(routeLink(['laj','par','h']),'La Pared i powrót ↗','btn ghost')}`:d.id===2?`${ext(routeLink(['h','mor','light','ris']),'Plaże południa A ↗','btn primary')}${ext(routeLink(['ris','sot','h']),'Laguna i powrót ↗','btn ghost')}`:d.id===3?`${ext(routeLink(['h','faro','concha','cot']),'Pętla północ A ↗','btn primary')}${ext(routeLink(['cot','cal','dun','h']),'Pętla północ B ↗','btn ghost')}`:d.id===4?`${ext(routeLink(['h','port','h']),'Port Corralejo ↗','btn primary')}${ext(links.lobos,'Prom na Lobos ↗','btn ghost')}`:`${ext(routeLink(['h','gui','bet','pen']),'Góry A ↗','btn primary')}${ext(routeLink(['pen','paj','aju','h']),'Góry B ↗','btn ghost')}`;
+  return `
+    <a class="back" href="#plan">← Wszystkie dni</a>
+    <section class="day-hero">
+      ${d.id===1?'<img class="art" src="hero-couple.png" alt="">':`<img class="art" src="art-${(d.id+1)%7}.svg" alt="">`}
+      <div class="day-hero-content">
+        <div class="eyebrow" style="color:#ffe9d0">Day 0${d.id} / ${dayLabel(d)}</div>
+        <h1>${esc(d.title)}</h1>
+        <p>${esc(d.summary)}</p>
+        <div class="meta-pills"><span>${esc(d.area)}</span><span>🚗 ${esc(d.drive)}</span><span>🚶 ${esc(d.walk)}</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel">
+        <div class="row"><div><div class="eyebrow">Postęp dnia</div><h3 style="margin-top:6px">${visited}/${d.stops.length} odwiedzonych punktów</h3></div><div style="min-width:160px">${progressMarkup(visited,d.stops.length)}</div></div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <div class="eyebrow">Nawigacja</div>
+      <div class="hero-actions" style="margin-top:12px">${routeButtons}<a class="btn ghost" href="#mapa">Mapa wyspy</a></div>
+      <div class="route-tip" style="margin-top:14px"><div>☀️</div><div><b>Tip na klimat dnia</b><span>${esc(d.note)}</span></div></div>
+    </section>
+
+    <section class="split">
+      <div class="panel"><div class="eyebrow">Harmonogram</div><h3 style="margin:8px 0 14px">Czas lokalny</h3><div class="timeline">${d.timeline.map(t=>`<div class="time">${esc(t[0])}</div><div class="text">${esc(t[1])}</div>`).join('')}</div></div>
+      <div class="panel"><div class="eyebrow">Miejsca</div><h3 style="margin:8px 0 14px">Do odkrycia</h3>${d.stops.map((s,i)=>stopMarkup(d,s,i)).join('')}</div>
+    </section>
+
+    ${d.id===4?`<section class="section panel links">${ext(links.lobos,'Nortour – prom ↗')}${ext(links.permit,'LobosPass – zezwolenie ↗')}</section>`:''}
+    ${d.id===1?`<section class="section panel links">${ext(links.zoo,'Bilety do zoo ↗')}${ext(links.zoobus,'Oasis Bus ↗')}</section>`:''}
+    ${d.id===6?`<section class="section panel links">${ext(links.cofeteTour,'Wycieczka 4×4 ↗')}${ext(links.cofete,'Autobus terenowy 111 ↗')}</section>`:''}
+
+    <section class="section panel"><div class="eyebrow">Wasze notatki</div><h3 style="margin:8px 0 10px">Notatnik dnia</h3><label class="fine" for="note">Zapisuje się lokalnie na tym urządzeniu.</label><textarea id="note" data-note="${d.id}" placeholder="Pomysły, zdjęcia do zrobienia, wspomnienia…">${esc(state.notes[d.id]||'')}</textarea></section>
+
+    <div class="nextprev">${d.id>1?`<a class="btn ghost" href="#dzien-${d.id-1}">← Poprzedni</a>`:''}${d.id<6?`<a class="btn primary" href="#dzien-${d.id+1}">Następny dzień →</a>`:''}</div>`;
+}
+function mapPage(){
+  const colors=days.map(d=>d.color);
+  const pts=[['1',26,58,colors[0]],['2',21,65,colors[1]],['3',71,18,colors[2]],['4',74,21,colors[3]],['5',44,36,colors[4]],['6',17,74,colors[5]]];
+  return pageHead('Mapa / wyspa','Mapa Fuerteventury','Orientacyjny układ Waszych dni. Kropki nie zastępują nawigacji, ale dobrze pokazują logikę całego planu.')+
+  `<section class="panel map-card"><div class="map"><svg viewBox="0 0 100 150" role="img" aria-label="Schemat mapy Fuerteventury"><defs><linearGradient id="islandFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f6dfbf"/><stop offset="100%" stop-color="#e9c697"/></linearGradient></defs><path d="M42 4c5 2 9 8 11 13 2 6 7 9 12 14 7 7 12 17 13 28 2 15-6 25-10 34-3 8-2 17-5 24-4 10-15 15-25 19-11 5-16 11-16 11s-2-7-7-12c-4-5-10-10-11-19-2-14 9-25 9-36 1-13-5-25-2-38 4-16 19-36 31-38Z" fill="url(#islandFill)" stroke="#dba86d" stroke-width="1.3"/><path d="M33 18c6 4 7 11 7 18m7 10c5 6 7 14 5 22m-8 19c-5 6-13 10-18 16" fill="none" stroke="#e8b97d" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>${pts.map(([n,x,y,c])=>`<a href="#dzien-${n}"><circle cx="${x}" cy="${y}" r="7.2" fill="${c}" opacity=".95"/><text x="${x}" y="${+y+1}" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">${n}</text></a>`).join('')}</svg></div><div class="map-legend">${days.map(d=>`<span><span class="legend-dot" style="background:${d.color}"></span>Dzień 0${d.id} · ${esc(d.title)}</span>`).join('')}</div></section>`;
+}
+function ourPage(){
+  const done=countVisited();
+  const pct=Math.round(done/totalStops*100);
+  return pageHead('Nasze / wspólne','Wasza przestrzeń','Miejsca zapisane, notatki, budżet i eksport danych na drugi telefon.')+
+  `<section class="section panel"><div class="eyebrow">Progress</div><h2 style="margin:8px 0 14px">Podróż pod kontrolą</h2>${progressMarkup(done,totalStops)}<p class="fine" style="margin-top:10px">Dane zapisują się lokalnie na tym urządzeniu. Aby przenieść je na drugi iPhone, użyj eksportu i importu JSON.</p></section>
+   <section class="split">
+     <div class="panel"><div class="eyebrow">Ulubione miejsca</div><h3 style="margin:8px 0 14px">Zapisane punkty</h3>${favoriteList()}</div>
+     <div class="panel"><div class="eyebrow">Budżet</div><div class="row" style="margin:8px 0 10px"><div class="money">${money(expTotal())}</div><div class="fine">z budżetu ${money(Number(state.budget||0))}</div></div><div class="progress"><i style="width:${Math.min(100,Math.round((expTotal()/(Number(state.budget||1)||1))*100))}%"></i></div><form id="expense-form"><div class="field"><label for="expense-name">Za co?</label><input id="expense-name" placeholder="np. lunch, bilety, kawa"></div><div class="field"><label for="expense-amount">Kwota w €</label><input id="expense-amount" inputmode="decimal" placeholder="0.00"></div><button class="btn primary" type="submit">Dodaj wydatek</button></form><div style="margin-top:12px">${expenseList()}</div></div>
+   </section>
+   <section class="section panel"><div class="eyebrow">Checklist</div><h3 style="margin:8px 0 14px">Przygotowania</h3>${checklist.map((c,i)=>`<label class="visited" style="padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-check="${i}" ${state.checked[i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</section>
+   <section class="section panel"><div class="eyebrow">Synchronizacja ręczna</div><h3 style="margin:8px 0 14px">Eksport / import</h3><div class="hero-actions"><button id="export" class="btn ghost" type="button">Eksport JSON</button><button id="import" class="btn ghost" type="button">Import JSON</button><input id="import-file" type="file" accept="application/json,.json" hidden></div><p class="fine" style="margin-top:12px">Eksportuj dane na jednym telefonie i zaimportuj plik na drugim.</p></section>`;
+}
+function favoriteList(){
+  const items=[];
+  days.forEach(d=>d.stops.forEach((s,i)=>{const key=`${d.id}-${i}`; if(state.favorites[key]) items.push({day:d.id,title:s[2],id:s[0]})}));
+  if(!items.length) return '<div class="empty">Jeszcze nic nie zapisaliście.</div>';
+  return `<div class="links">${items.map(x=>`${ext(mapLink(x.id),`Day 0${x.day} · ${esc(x.title)} ↗`)}`).join('')}</div>`;
+}
+function expenseList(){
+  if(!state.expenses.length) return '<div class="empty">Brak zapisanych wydatków.</div>';
+  return state.expenses.map((x,i)=>`<div class="expense"><div><strong>${esc(x.name)}</strong><div class="fine">${esc(x.date||'')}</div></div><div><strong>${money(Number(x.amount||0))}</strong></div><button type="button" data-delete="${i}" aria-label="Usuń">×</button></div>`).join('');
+}
+function infoPage(){
+  return pageHead('Info / praktyczne','Informacje praktyczne','Najważniejsze linki, baza wypadowa i szybkie narzędzia przed wyjazdem.')+
+  `<section class="split">
+      <div class="panel"><div class="eyebrow">Baza</div><h3 style="margin:8px 0 10px">001 Higos Beach Boutique</h3><p class="muted">Costa Calma · Full Board Plus · punkt wypadowy na południu wyspy.</p><div class="links" style="margin-top:10px">${ext(links.hotel,'Hotel ↗')}${ext(links.cicarOffice,'CICAR Costa Calma ↗')}${ext(links.video,'Film inspiracyjny ↗')}</div></div>
+      <div class="panel"><div class="eyebrow">Transport & rezerwacje</div><div class="links" style="margin-top:4px">${ext(links.cicar,'CICAR ↗')}${ext(links.lobos,'Prom na Lobos ↗')}${ext(links.permit,'Zezwolenie Lobos ↗')}${ext(links.zoo,'Oasis Wildlife ↗')}${ext(links.cofeteTour,'Wycieczka do Cofete ↗')}</div></div>
+    </section>
+    <section class="section panel"><div class="eyebrow">Pogoda</div><h3 style="margin:8px 0 10px">Prognoza</h3><p class="muted">Aplikacja może pobrać orientacyjną prognozę z Open-Meteo.</p><div class="hero-actions" style="margin-top:14px"><button id="weather" class="btn ghost" type="button">Pobierz prognozę</button></div><div id="weather-out" class="weather-box fine">Prognoza pojawi się tutaj po pobraniu.</div></section>
+    <section class="section panel"><div class="eyebrow">Wersja aplikacji</div><h3 style="margin:8px 0 10px">Beyond the Coast 4.0</h3><p class="muted">Nowa odsłona wizualna z Waszym zdjęciem, faviconem KZ i bardziej kanaryjskim klimatem.</p></section>`;
+}
+function loadWeather(){
+  const out=$('#weather-out'),btn=$('#weather'); if(!out||!btn) return; btn.disabled=true; out.textContent='Pobieranie…';
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=28.16&longitude=-14.23&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max&timezone=Atlantic%2FCanary&forecast_days=7')
+  .then(r=>r.ok?r.json():Promise.reject()).then(j=>{const d=j.daily; out.innerHTML=`<table class="table"><tr><th>Data</th><th>Min / max</th><th>Wiatr max</th></tr>${d.time.map((t,i)=>`<tr><td>${esc(t)}</td><td>${esc(d.temperature_2m_min[i])} / ${esc(d.temperature_2m_max[i])} °C</td><td>${esc(d.wind_speed_10m_max[i])} km/h</td></tr>`).join('')}</table><p class="fine">Źródło: Open-Meteo.</p>`;})
+  .catch(()=>out.textContent='Nie udało się pobrać prognozy.')
+  .finally(()=>btn.disabled=false);
+}
 window.addEventListener('hashchange',render);
-document.addEventListener('change',e=>{let t=e.target;if(t.matches('[data-visit]')){state.visited[t.dataset.visit]=t.checked;save();let d=days[Number(t.dataset.visit.split('-')[0])-1];let n=$('#visit-count');if(n)n.textContent=d.stops.filter((_,i)=>state.visited[`${d.id}-${i}`]).length+'/'+d.stops.length}if(t.matches('[data-check]')){state.checked[t.dataset.check]=t.checked;save();let n=checklist.filter((_,i)=>state.checked[i]).length;$('#check-count').textContent=`${n}/${checklist.length}`;$('#check-progress').style.width=n/checklist.length*100+'%'}if(t.id==='budget'&&t.value!==''&&Number(t.value)>=0&&Number(t.value)<=100000){state.budget=Number(t.value);save();$('#budget-left').textContent=money(state.budget-expTotal());$('#budget-progress').style.width=Math.min(100,expTotal()/Math.max(1,state.budget)*100)+'%'}if(t.id==='import-file'&&t.files[0]){(async()=>{try{let raw=JSON.parse(await t.files[0].text());let s=raw.state;if(raw.format!=='beyond-coast-v2'||!s||!Array.isArray(s.expenses)||!s.checked||!s.visited||!s.favorites||!s.notes||typeof s.budget!=='number'||s.budget<0||!s.expenses.every(x=>typeof x.name==='string'&&Number.isFinite(x.amount)&&x.amount>=0))throw Error();if(confirm('Zastąpić dane na tym telefonie zawartością kopii?')){state={...initial,...s};save();refreshKeep();toast('Dane zaimportowane.')}}catch(e){toast('Nieprawidłowy plik kopii.')}finally{t.value=''}})()}});
-document.addEventListener('input',e=>{let t=e.target;if(t.matches('[data-note]')){state.notes[t.dataset.note]=t.value;save()}});
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.fav){let k=b.dataset.fav;state.favorites[k]=!state.favorites[k];save();if(location.hash==='#nasze')refreshKeep();else{b.classList.toggle('on',state.favorites[k]);b.textContent=state.favorites[k]?'♥':'♡';b.setAttribute('aria-pressed',String(state.favorites[k]))}}if(b.dataset.delete!==undefined){if(confirm('Usunąć ten wydatek?')){state.expenses.splice(Number(b.dataset.delete),1);save();refreshKeep()}}if(b.id==='export'){let blob=new Blob([JSON.stringify({format:'beyond-coast-v2',state},null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='fuerteventura-nasze-dane.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}if(b.id==='import')$('#import-file').click();if(b.id==='offline')toast(b.classList.contains('ready')?'Plan zapisany w pamięci offline. Sprawdź w trybie samolotowym.':'Offline jeszcze niegotowe. Uruchom przez HTTPS i poczekaj na zapis.');if(b.id==='weather')loadWeather()});
-document.addEventListener('submit',e=>{if(e.target.id!=='expense-form')return;e.preventDefault();let name=$('#expense-name').value.trim(),amount=Number($('#expense-amount').value);if(!name||!Number.isFinite(amount)||amount<=0)return;state.expenses.push({name,amount:Math.round(amount*100)/100,date:localDate()});save();refreshKeep();toast('Wydatek zapisany')});
-async function loadWeather(){let out=$('#weather-out'),btn=$('#weather');btn.disabled=true;out.textContent='Pobieranie…';try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=28.16&longitude=-14.23&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max,sunrise,sunset&timezone=Atlantic%2FCanary&forecast_days=16');if(!r.ok)throw Error();let j=await r.json(),d=j.daily;if(!d?.time)throw Error();let ix=d.time.map((t,i)=>({t,i})).filter(z=>z.t>='2026-12-08'&&z.t<='2026-12-13');let arr=ix.length?ix:d.time.slice(0,5).map((t,i)=>({t,i}));out.innerHTML=`<p class="fine" style="margin-top:12px">${ix.length?'Dostępna prognoza dla dat podróży':'Daty podróży poza dostępną prognozą; najbliższe dni:'}</p><table class="table"><tr><th>Data</th><th>Min / max</th><th>Wiatr max</th></tr>${arr.map(({t,i})=>`<tr><td>${esc(t)}</td><td>${esc(d.temperature_2m_min[i])} / ${esc(d.temperature_2m_max[i])} °C</td><td>${esc(d.wind_speed_10m_max[i])} km/h</td></tr>`).join('')}</table><p class="fine">Open-Meteo · prognoza modelowa, nie warunki na żywo.</p>`}catch(e){out.textContent='Nie można pobrać prognozy. Sprawdź połączenie z internetem lub skorzystaj z AEMET.'}finally{btn.disabled=false}}
-render();if(!storageOK)toast('Pamięć lokalna niedostępna; dane mogą się nie zapisać.');
-if('serviceWorker'in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('#offline').textContent='Offline: gotowe';$('#offline').classList.add('ready')}).catch(()=>{$('#offline').textContent='Offline: błąd'})}else{$('#offline').textContent='Offline: podgląd'}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('[data-visit]')){state.visited[t.dataset.visit]=t.checked;save();render();}
+  if(t.matches('[data-check]')){state.checked[t.dataset.check]=t.checked;save();}
+  if(t.id==='import-file'&&t.files[0]){
+    const fr=new FileReader();
+    fr.onload=()=>{try{const data=JSON.parse(String(fr.result));if(data.state){state={...initial,...data.state};save();render();toast('Dane zaimportowane');}else toast('Nieprawidłowy plik.');}catch(err){toast('Nie udało się odczytać pliku.')}finally{t.value=''}};
+    fr.readAsText(t.files[0]);
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.matches('[data-note]')){state.notes[t.dataset.note]=t.value;save();}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.fav){const k=b.dataset.fav; state.favorites[k]=!state.favorites[k]; save(); render();}
+  if(b.dataset.delete!==undefined){ if(confirm('Usunąć ten wydatek?')){ state.expenses.splice(Number(b.dataset.delete),1); save(); render(); } }
+  if(b.id==='export'){ const blob=new Blob([JSON.stringify({format:'beyond-coast-v4',state},null,2)],{type:'application/json'}); const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download='beyond-the-coast-data.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+  if(b.id==='import'){ $('#import-file').click(); }
+  if(b.id==='offline'){ toast(b.classList.contains('ready')?'Plan zapisany w pamięci offline.':'Offline niegotowe. Poczekaj chwilę po uruchomieniu.'); }
+  if(b.id==='weather'){ loadWeather(); }
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='expense-form') return;
+  e.preventDefault();
+  const name=$('#expense-name').value.trim(); const amount=Number(String($('#expense-amount').value).replace(',','.'));
+  if(!name || !Number.isFinite(amount) || amount<=0) return toast('Uzupełnij nazwę i prawidłową kwotę.');
+  state.expenses.push({name,amount:Math.round(amount*100)/100,date:localDate()}); save(); e.target.reset(); render(); toast('Wydatek zapisany');
+});
+render();
+if(!storageOK) toast('Pamięć lokalna może być niedostępna.');
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  let reloading=false, hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload();}});
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{const btn=$('#offline'); if(btn){btn.textContent='Offline: gotowe';btn.classList.add('ready');}}).catch(()=>{const btn=$('#offline'); if(btn) btn.textContent='Offline: błąd';});
+}else{ const btn=$('#offline'); if(btn) btn.textContent='Offline: podgląd'; }

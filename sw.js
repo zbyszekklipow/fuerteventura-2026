@@ -1,5 +1,5 @@
-const CACHE='beyond-coast-2026-v2.0.1';
-const ASSETS=['./','./index.html','./style.css','./data.js','./app.js','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png',...Array.from({length:7},(_,i)=>`./art-${i}.svg`)];
+const CACHE='beyond-coast-2026-v4.0.0';
+const ASSETS=['./','./index.html','./style.css?v=4','./data.js?v=4','./app.js?v=4','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png','./favicon-32.png','./hero-couple.png','./couple-original.jpg',...Array.from({length:7},(_,i)=>`./art-${i}.svg`)];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('beyond-coast-2026-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return}event.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(r);return cached||fetch(r)}))});
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url); if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope)) return; if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html')))); return;} event.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(r); return cached||fetch(r);}));});
