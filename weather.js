@@ -9,7 +9,7 @@
   const sourceUrl = "https://open-meteo.com/";
   const endpoint = "https://api.open-meteo.com/v1/forecast";
   const key = "trip-weather-open-meteo-v1-";
-  const TTL = 60 * 60 * 1000, MAX_AGE = 36 * TTL, LIMIT = 12;
+  const TTL = 30 * 60 * 1000, MAX_AGE = 36 * 60 * 60 * 1000, LIMIT = 12;
   const hourlyFields = "temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m";
   const dailyFields = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max";
   const wmo = {
