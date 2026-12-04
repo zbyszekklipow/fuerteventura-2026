@@ -1,6 +1,7 @@
 'use strict';
 const tripWeatherUI=(()=>{
  const local='Atlantic/Canary';
+ const REFRESH_MS=30*60*1000;
  const dates=Array.from({length:8},(_,i)=>'2026-12-'+String(i+7).padStart(2,'0'));
  const spots={
    '2026-12-07':[['h','Costa Calma']],
@@ -29,7 +30,7 @@ const tripWeatherUI=(()=>{
      return `<article class="forecast-card ${reading.state==='stale'?'stale':''}"><div class="forecast-title"><span><strong>${esc(n)}</strong><small>${esc(reading.description??'Warunki modelowe')}</small></span><b>${esc(temp)}</b></div><div class="forecast-metrics"><span>Opad do <b>${value(reading.rainProbability,'%')}</b></span><span>Porywy do <b>${value(reading.gustKmh,' km/h')}</b></span></div>${flag(reading)?`<p class="weather-alert">${esc(flag(reading))}</p>`:''}<small class="fine">${esc(TripWeather.labels[reading.state]+timestamp(reading))}</small>${variant==='full'?`<details class="weather-hours"><summary>Prognoza w godzinach planu</summary><div class="hour-grid">${[9,12,15,18].map(h=>{const x=TripWeather.weatherAt(wx,id,date,h);return `<div><b>${String(h).padStart(2,'0')}:00</b><span>${x.granularity==='hourly'?value(x.tempC,'°C'):'—'}</span><small>${x.granularity==='hourly'?value(x.rainProbability,'%')+' opad · '+value(x.gustKmh,' km/h'):'Brak prognozy godzinowej'}</small></div>`}).join('')}</div></details>`:''}</article>`;
    }).join('')}</div>`;
  }
- const metadata=()=>`<p class="fine wx-source">Czas Wysp Kanaryjskich. Prognoza modelowa, nie pomiar na żywo. ${ext('https://open-meteo.com/en/docs','Open‑Meteo ↗')} · ${ext('https://www.aemet.es/es/eltiempo/prediccion/avisos','Ostrzeżenia AEMET ↗')}</p>`;
+ const metadata=()=>`<p class="fine wx-source">Czas Wysp Kanaryjskich. Dane są sprawdzane po otwarciu widoku i co ok. 30 min, gdy planer jest otwarty. Prognoza pochodzi z modeli, nie z pomiaru na żywo. ${ext('https://open-meteo.com/en/docs','Open‑Meteo ↗')} · ${ext('https://www.aemet.es/es/eltiempo/prediccion/avisos','Ostrzeżenia AEMET ↗')}</p>`;
  function mini(d,variant='mini'){
    return `<section class="panel weather-panel"><div class="section-head"><div><div class="eyebrow">POGODA DLA PUNKTÓW TRASY</div><h3>${variant==='home'?'Pogoda na wyjazd':'Prognoza · '+lbl(d.date)}</h3></div><a href="#pogoda-${d.date.slice(8)}">Godziny ↗</a></div><div data-forecast-date="${d.date}" data-forecast-variant="mini">${body(d.date,'mini')}</div>${metadata()}</section>`;
  }
@@ -46,8 +47,11 @@ const tripWeatherUI=(()=>{
    });
  }
  function ensure(force=false){
-   if(!window.TripWeather||pending||(!force&&wx&&Date.now()-checkedAt<600000))return pending;
-   if(!document.querySelector('[data-forecast-date]')&&!force)return null;
+   if(!window.TripWeather||pending)return pending;
+   if(!force&&wx){
+     const now=Date.now(), age=now-Date.parse(wx.fetchedAt);
+     if(now-checkedAt<60000 || ((wx.state==='fresh'||wx.state==='cached')&&Number.isFinite(age)&&age<REFRESH_MS))return pending;
+   }
    const b=document.getElementById('weather-refresh');
    if(b)b.disabled=true;
    pending=TripWeather.load(queries,{force}).then(v=>{wx=v;checkedAt=Date.now();paint();return v;}).catch(()=>{wx={state:'error',locations:{}};paint();}).finally(()=>{pending=null;const b=document.getElementById('weather-refresh');if(b)b.disabled=false;});
@@ -56,5 +60,6 @@ const tripWeatherUI=(()=>{
  document.addEventListener('click',e=>{if(e.target.closest('#weather-refresh'))ensure(true)});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)ensure()});
  window.addEventListener('online',()=>ensure(true));
+ setInterval(()=>{if(!document.hidden)ensure();},60*1000);
  return {page,mini,ensure};
 })();
