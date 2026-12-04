@@ -3,12 +3,12 @@
   "name": "Beyond the Coast – Fuerteventura",
   "short_name": "KZ Fuerte",
   "lang": "pl",
-  "description": "Wasz osobisty przewodnik po Fuerteventurze, 8–13 grudnia 2026",
+  "description": "Wasz osobisty przewodnik po Fuerteventurze, 7–14 grudnia 2026",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fbf4ea",
-  "theme_color": "#d86d3f",
+  "background_color": "#fff8ec",
+  "theme_color": "#fff8ec",
   "icons": [
     {
       "src": "icon-192.png",

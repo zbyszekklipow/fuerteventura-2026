@@ -1,4 +1,4 @@
-const BASE='001 Higos Beach Boutique, Costa Calma, Fuerteventura, Spain';
+const BASE="001 Higos Beach Boutique, Costa Calma, Fuerteventura, Spain";
 const places={
   "h": [
     "001 Higos Beach Boutique, Costa Calma, Fuerteventura, Spain",
@@ -51,9 +51,9 @@ const places={
     -14.229
   ],
   "port": [
-    "Puerto de Corralejo",
-    28.741,
-    -13.866
+    "Parking portowy · Corralejo (obszar)",
+    28.7375,
+    -13.8585
   ],
   "lob": [
     "El Puertito, Isla de Lobos",
@@ -71,9 +71,9 @@ const places={
     -13.828
   ],
   "pop": [
-    "Playa del Bajo de la Burra, Popcorn Beach",
-    28.752,
-    -13.917
+    "Punta Elena / Rocky Point (obszar)",
+    28.732,
+    -13.858
   ],
   "gui": [
     "Mirador de Guise y Ayose",
@@ -96,9 +96,9 @@ const places={
     -14.108
   ],
   "aju": [
-    "Cuevas de Ajuy",
-    28.4,
-    -14.155
+    "Ajuy · parking przy wjeździe",
+    28.3989,
+    -14.1547
   ],
   "mor": [
     "Morro Jable",
@@ -131,14 +131,39 @@ const places={
     -14.162
   ],
   "cicar": [
-    "CICAR Costa Calma, Centro Comercial Bahía Calma",
-    28.159,
-    -14.229
+    "CICAR · Costa Calma",
+    28.158996,
+    -14.228523
   ],
   "laj": [
     "La Lajita",
     28.184,
     -14.159
+  ],
+  "sotpark": [
+    "Dojazd od FV‑2 · Playa de la Barca",
+    28.131,
+    -14.246
+  ],
+  "calpark": [
+    "Początek szlaku · Calle Majanicho",
+    28.689217,
+    -13.931518
+  ],
+  "pier": [
+    "Terminal Nortour · Corralejo (obszar)",
+    28.739,
+    -13.861
+  ],
+  "lobpier": [
+    "Przystań promowa · Lobos",
+    28.735,
+    -13.823
+  ],
+  "ajucave": [
+    "Cuevas de Ajuy · szlak (obszar)",
+    28.405,
+    -14.155
   ]
 };
 const photos={
@@ -187,15 +212,15 @@ const days=[
     "stops": [
       [
         "cicar",
-        "09:00–09:30",
+        "09:30",
         "Odbiór samochodu CICAR",
-        "8 grudnia jest świętem; potwierdź godzinę odbioru."
+        "Odbiór w Costa Calma. Ustal sposób i godzinę sobotniego zwrotu."
       ],
       [
         "zoo",
         "10:00–12:00",
         "Oasis Wildlife – zoo",
-        "Żyrafy, zwierzęta sawanny i pozostałe strefy."
+        "Operator potwierdza bezpłatny parking. Czasy pokazów i wejść sprawdź po przyjeździe."
       ],
       [
         "zoo",
@@ -228,8 +253,8 @@ const days=[
         "Spokojne śniadanie"
       ],
       [
-        "09:00–09:30",
-        "Odbiór samochodu"
+        "09:30",
+        "Odbiór samochodu w Costa Calma"
       ],
       [
         "10:00–15:30",
@@ -248,7 +273,7 @@ const days=[
         "Kolacja w hotelu"
       ]
     ],
-    "note": "Potwierdź odbiór auta w święto 8.12. Godziny pokazów i Lemur Experience zależą od rezerwacji. Jeśli odbiór się opóźni, dostosuj czas zoo i spaceru; nie jedź po szutrze. Obiad poza hotelem."
+    "note": "Odbiór auta 8.12 o 09:30 w biurze CICAR. Przy odbiorze uzgodnijcie sposób zwrotu i tankowanie: rezerwacja podaje sobotę 12.12 o 16:00, ale biuro podaje zamknięcie o 14:00. Cel planu: sobota około 13:15."
   },
   {
     "id": 2,
@@ -261,13 +286,11 @@ const days=[
     "walk": "4–6 km",
     "color": "#147d86",
     "photo": "sot",
-    "summary": "Morro Jable, turkusowa laguna Sotavento i spacer do Playa Esmeralda.",
+    "summary": "Promenada i latarnia w Morro Jable, laguna Sotavento od Playa de la Barca oraz Esmeralda pieszo.",
     "route": [
       "h",
       "mor",
-      "light",
-      "ris",
-      "sot",
+      "sotpark",
       "h"
     ],
     "stops": [
@@ -284,16 +307,16 @@ const days=[
         "Latarnia i spacer po plaży."
       ],
       [
-        "ris",
-        "11:15–12:00",
-        "Risco del Paso",
-        "Panorama plaży i mierzei."
+        "sotpark",
+        "11:30–12:05",
+        "Dojazd do Playa de la Barca",
+        "Z FV‑2 w stronę Paradisus. Zostaw auto tylko w miejscu, w którym wolno parkować, i dojście kontynuuj pieszo."
       ],
       [
         "sot",
         "12:15–13:45",
         "Laguna Sotavento",
-        "Prognozowany szczyt napełnienia 13:31, 55 cm."
+        "Orientacyjne maksimum: 13:31 i 55 cm w najgłębszym punkcie według René Egli. To nie pomiar na żywo."
       ],
       [
         "esm",
@@ -316,8 +339,8 @@ const days=[
         "Morro Jable i latarnia"
       ],
       [
-        "11:15–12:00",
-        "Risco del Paso"
+        "11:30–12:05",
+        "Przejazd asfaltową trasą do Playa de la Barca i dojście do laguny"
       ],
       [
         "12:15–13:45",
@@ -340,7 +363,7 @@ const days=[
         "Kolacja"
       ]
     ],
-    "note": "Napełnienie laguny jest prognozą René Egli, zależną od warunków. Do plaż dojeżdżaj wyłącznie asfaltem; ostatni odcinek przejdź pieszo. Nie schodź na niebezpieczne klify. Wszystkie posiłki w hotelu, jeśli czas pozwoli."
+    "note": "Jedź od FV‑2 w stronę Playa de la Barca. Nie wybieraj Risco del Paso jako celu autem: ostatni odcinek jest nieutwardzony. Nie przechodź przez zalany teren i nie myl prognozy wypełnienia laguny z warunkami na plaży."
   },
   {
     "id": 3,
@@ -359,7 +382,7 @@ const days=[
       "faro",
       "concha",
       "cot",
-      "cal",
+      "calpark",
       "dun",
       "h"
     ],
@@ -386,7 +409,7 @@ const days=[
         "cal",
         "13:10–15:10",
         "Calderón Hondo",
-        "Trekking ok. 5 km; parkuj przy asfalcie."
+        "Początek szlaku przy Calle Majanicho. Tylko dozwolony postój. Od auta idź oznakowaną ścieżką."
       ],
       [
         "dun",
@@ -446,7 +469,7 @@ const days=[
     "walk": "5–8 km + opcja",
     "color": "#397f88",
     "photo": "lob",
-    "summary": "Wulkaniczna wyspa, naturalne baseny, krater i portowe Corralejo.",
+    "summary": "Parkuj przy porcie, prom na Lobos, spacer po wysepce. Po powrocie Punta Elena bez szutru.",
     "route": [
       "h",
       "port",
@@ -475,13 +498,13 @@ const days=[
         "port",
         "14:45–15:15",
         "Corralejo",
-        "Lunch, port i spacer."
+        "Zostaw auto na parkingu portowym; idź do terminala Nortour przy Muelle de Corralejo, naprzeciw baru Lonja."
       ],
       [
         "pop",
         "15:15–17:30",
-        "Popcorn Beach (opcjonalnie)",
-        "Dojście pieszo, nawet ok. 9 km w obie strony; nie zabieraj formacji."
+        "Punta Elena / Rocky Point",
+        "Alternatywa dla Bajo de la Burra: spacer z Corralejo bez wjazdu na szuter. Nie zabieraj kamyków."
       ]
     ],
     "timeline": [
@@ -519,7 +542,7 @@ const days=[
       ],
       [
         "15:15–17:30",
-        "Corralejo i Popcorn Beach (czas zależy od dojścia)"
+        "Punta Elena / Rocky Point i Corralejo pieszo, jeśli macie siłę"
       ],
       [
         "17:30",
@@ -530,7 +553,7 @@ const days=[
         "Kolacja"
       ]
     ],
-    "note": "Rejs i pozwolenie nie są zarezerwowane. Zarezerwuj Nortour i LobosPass, jeśli przewoźnik nie załatwia zezwolenia. Wniosek około 6 grudnia (5 dni wcześniej; potwierdź zasady). Zachowaj zapas przed promem. Popcorn Beach: dojście piesze lub legalny transport, nie wjeżdżaj CICAR na szuter."
+    "note": "09:20–09:40 parking; 10:00 i 14:20 to planowane rejsy. Sprawdź dostępność i wymóg pozwolenia LobosPass u operatora, w tym dla powrotu. W czasie wiatru sprawdź status rejsu. Wulkan opcjonalny; zaplanuj zapas na powrót do przystani."
   },
   {
     "id": 5,
@@ -540,49 +563,54 @@ const days=[
     "en": "Into the mountains",
     "area": "Centrum i zachód · 120–140 km",
     "drive": "2,5–3 h",
-    "walk": "4–6 km",
+    "walk": "ok. 2–4 km",
     "color": "#956945",
     "photo": "aju",
-    "summary": "Historyczna stolica, serpentyny, imponujące klify i czarna plaża.",
+    "summary": "Betancuria i czarna plaża w Ajuy, potem zwrot auta w Costa Calma około 13:15.",
     "route": [
       "h",
       "gui",
       "bet",
-      "pen",
       "paj",
       "aju",
-      "h"
+      "cicar"
     ],
     "stops": [
       [
         "gui",
-        "09:40–10:00",
+        "09:00–09:15",
         "Mirador de Guise y Ayose",
-        "Panorama gór i charakterystyczne posągi."
+        "Krótki postój na zdjęcia."
       ],
       [
         "bet",
-        "10:15–11:30",
+        "09:25–10:15",
         "Betancuria",
-        "Białe domy, palmy i dawna stolica."
+        "Spacer po historycznym centrum."
       ],
       [
         "pen",
-        "11:45–12:15",
+        "10:35–10:45 · opcjonalnie",
         "Mirador del Risco de las Peñas",
-        "Serpentyny i panoramiczne kadry."
+        "Pomiń, jeśli tracisz zapas czasu."
       ],
       [
         "paj",
-        "12:40–13:15",
+        "Przejazdem",
         "Pájara",
-        "Krótki spacer po miasteczku."
+        "Bez postoju w planie podstawowym."
       ],
       [
         "aju",
-        "14:15–16:00",
-        "Ajuy – jaskinie i czarna plaża",
-        "Klify, skały, spacer tylko przy otwartym szlaku."
+        "11:10–12:05",
+        "Ajuy – czarna plaża i jaskinie",
+        "Dojazd FV‑621. Parkuj tylko legalnie, zgodnie z umową; wjazd na gruntowy parking pomiń, jeśli umowa go nie dopuszcza. Jaskinie pieszo tylko przy otwartym szlaku. Wyjazd najpóźniej o 12:05."
+      ],
+      [
+        "cicar",
+        "ok. 13:15",
+        "Zwrot samochodu CICAR",
+        "Potwierdź wcześniejszy zwrot przy odbiorze. Biuro w sobotę zamyka się o 14:00."
       ]
     ],
     "timeline": [
@@ -591,127 +619,119 @@ const days=[
         "Śniadanie"
       ],
       [
-        "08:30",
-        "Wyjazd"
+        "08:00",
+        "Wyjazd z Costa Calma"
       ],
       [
-        "09:40",
+        "09:00–09:15",
         "Mirador de Guise y Ayose"
       ],
       [
-        "10:15",
+        "09:25–10:15",
         "Betancuria"
       ],
       [
-        "11:45",
-        "Risco de las Peñas"
+        "10:35–10:45",
+        "Opcjonalnie: Mirador del Risco de las Peñas"
       ],
       [
-        "12:40",
+        "Przejazdem",
         "Pájara"
       ],
       [
-        "13:35",
-        "Lunch w Ajuy"
+        "11:10–12:05",
+        "Ajuy; wyjazd najpóźniej o 12:05"
       ],
       [
-        "14:15",
-        "Jaskinie i plaża"
+        "12:50–13:15",
+        "Tankowanie, jeśli wymaga tego umowa, i dojazd do CICAR"
       ],
       [
-        "16:00",
-        "Powrót"
+        "ok. 13:15",
+        "Planowany zwrot; celuj najpóźniej w 13:30"
       ],
       [
-        "18:00",
-        "Kolacja"
+        "Po zwrocie",
+        "Obiad w Costa Calma"
       ]
     ],
-    "note": "FV-30 to asfaltowa droga górska, miejscami wąska i kręta. Jedź za dnia, zatrzymuj się w wyznaczonych zatokach. Przy wysokich falach nie wchodź do jaskiń."
+    "note": "Cel zwrotu: około 13:15 w Costa Calma (najpóźniej planuj 13:30). W rezerwacji 16:00, ale biuro deklaruje w sobotę zamknięcie o 14:00. Wcześniejszy zwrot uzgodnijcie przy odbiorze. Jeśli brak zapasu, pomiń Risco, a w Ajuy zostań przy czarnej plaży."
   },
   {
     "id": 6,
     "date": "2026-12-13",
     "weekday": "Niedziela",
-    "title": "Cofete – wielki finał",
+    "title": "Cofete lub Costa Calma",
     "en": "Into the wild",
-    "area": "Jandía · 0–10 km + 4×4",
-    "drive": "osobny transport z hotelu",
-    "walk": "3–5 km",
+    "area": "Niedziela bez auta · 0 km autem",
+    "drive": "osobny transport do Cofete",
+    "walk": "według wybranej opcji",
     "color": "#746849",
     "photo": "cof",
-    "summary": "Najbardziej monumentalny krajobraz wyspy, bez samodzielnej jazdy po szutrze.",
+    "summary": "Cofete z osobnym, potwierdzonym transportem. Alternatywa: spacer w stronę Playa Esmeralda.",
     "route": [
       "h",
-      "cicar"
+      "esm"
     ],
     "stops": [
       [
-        "cicar",
-        "08:00",
-        "Zwrot samochodu CICAR",
-        "Potwierdź tankowanie i godzinę zwrotu przed odbiorem na wycieczkę."
+        "esm",
+        "Plan B, bez transportu",
+        "Spacer w stronę Playa Esmeralda",
+        "Spokojny spacer z Costa Calma, jeśli nie wybieracie wycieczki 4×4."
       ],
       [
         "mir",
-        "W ramach wycieczki",
+        "Opcja: z wycieczką 4×4",
         "Mirador de Cofete",
         "Wielka panorama gór i oceanu."
       ],
       [
         "vil",
-        "W ramach wycieczki",
+        "Opcja: z wycieczką 4×4",
         "Villa Winter",
         "Wybierz organizatora, który gwarantuje postój / wizytę."
       ],
       [
         "cof",
-        "W ramach wycieczki",
+        "Opcja: z wycieczką 4×4",
         "Playa de Cofete",
         "Dzika plaża; bez kąpieli."
       ]
     ],
     "timeline": [
       [
-        "07:30",
-        "Śniadanie"
+        "Rano",
+        "Śniadanie w Costa Calma"
       ],
       [
-        "08:00",
-        "Zwrot samochodu"
+        "Jeśli zarezerwujecie",
+        "Cofete: odbiór i powrót według informacji organizatora"
       ],
       [
-        "09:00–14:30",
-        "Planowana wycieczka terenowa z Costa Calma: Mirador, Villa Winter, plaża Cofete"
+        "Plan B",
+        "Costa Calma i spacer w stronę Playa Esmeralda"
       ],
       [
-        "15:00–17:00",
-        "Odpoczynek w hotelu; obiad tylko jeśli zdążycie przed 15:00"
-      ],
-      [
-        "17:00",
-        "Skybar (sprawdź otwarcie)"
-      ],
-      [
-        "18:00",
-        "Kolacja"
+        "Wieczorem",
+        "Pakowanie przed poniedziałkowym powrotem"
       ]
     ],
-    "note": "Zarezerwuj niedzielną wycieczkę 4×4 z odbiorem z Costa Calma po zwrocie auta. Potwierdź postój na Mirador de Cofete i możliwość wejścia do Villa Winter. Godziny orientacyjne, niepotwierdzone. Nie wjeżdżaj CICAR na szuter. Nie kąp się na Cofete."
+    "note": "W niedzielę nie ma już wynajętego auta. Cofete wymaga potwierdzonego transportu, najlepiej z odbiorem w Costa Calma. Autobus 111 rusza z Morro Jable. Powrót 14.12 według rezerwacji; aktualne godziny lotu i transferu sprawdź w Strefie Klienta ITAKI."
   }
 ];
 const checklist=[
-  "Potwierdzić odbiór auta 8.12 (święto)",
-  "Potwierdzić zwrot auta 13.12",
+  "Odebrać auto 8.12 o 09:30 w Costa Calma",
+  "Przy odbiorze uzgodnić sobotni zwrot CICAR (rezerwacja 16:00, biuro do 14:00)",
   "Uzyskać pisemne warunki jazdy po szutrze od CICAR",
   "Pobrać mapy offline w Google Maps",
   "Zarezerwować rejs na Lobos",
-  "Sprawdzić zezwolenie LobosPass około 6.12",
-  "Zarezerwować transport 4×4 do Cofete",
+  "Sprawdzić zezwolenie LobosPass lub potwierdzić je u przewoźnika",
+  "Jeśli wybieracie Cofete, potwierdzić osobny transport 4×4",
   "Zarezerwować Oasis Wildlife / lemury",
-  "Potwierdzić niedzielny odbiór na wycieczkę Cofete po zwrocie auta",
+  "Sprawdzić godziny lotu i transferu 14.12 w Strefie Klienta ITAKI",
   "Zapytać o lunch box w hotelu",
-  "Sprawdzić wiatr, fale i prognozę",
+  "Sprawdzić porywy, komunikaty AEMET i status rejsu",
   "Spakować kurtkę, buty, krem UV, powerbank",
   "Uruchomić aplikację na obu telefonach i sprawdzić offline"
 ];
@@ -726,5 +746,5 @@ const links={
   "zoobus": "https://oasiswildlifefuerteventura.com/en/how-to-go-there/",
   "tides": "https://www.rene-egli.com/fileadmin/user_upload/lagunenzeiten/Lagunenzeiten-2026_en.pdf",
   "video": "https://www.youtube.com/watch?v=jd-y89dHH6Q",
-  "cofeteTour": "https://www.booking.com/attractions/es/prtkokwakz3y-cofete-beach-and-villa-winter-tour.html"
+  "cofeteTour": "https://discoverysafari.com/tours/all/jeep-safari-cofete-beach-4x4"
 };
