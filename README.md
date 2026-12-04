@@ -1,4 +1,4 @@
-# Beyond the Coast · 6.1
+# Beyond the Coast · 6.2
 
 Osobisty planer KZ · Fuerteventura, 7–14 grudnia 2026.
 
@@ -6,8 +6,13 @@ Osobisty planer KZ · Fuerteventura, 7–14 grudnia 2026.
 
 1. Rozpakuj ZIP. Wgraj **zawartość** do głównego katalogu repozytorium `fuerteventura-2026`, nie nadrzędny folder ZIP-a. Zachowaj katalog `vendor/` i plik `.nojekyll`; podmień pliki o tych samych nazwach. Nie trzeba kasować innych plików.
 2. Użyj [Upload files](https://github.com/zbyszekklipow/fuerteventura-2026/upload/main), dodaj pliki i zatwierdź **Commit changes**. W [Actions](https://github.com/zbyszekklipow/fuerteventura-2026/actions) zaczekaj na zielony wynik Pages.
-3. Na tym samym adresie co dotąd otwórz planer online na obu iPhone’ach. W **Info** sprawdź wersję **6.1**, a na górnym pasku status **Offline: gotowe**. Jeśli nadal widzisz starą wersję, zamknij i otwórz planer ponownie w Safari z internetem. Do zainstalowania: **Udostępnij → Dodaj do ekranu początkowego**.
+3. Na tym samym adresie co dotąd otwórz planer online na obu iPhone’ach. W **Info** sprawdź wersję **6.2**, a na górnym pasku status **Offline: gotowe**. Jeśli nadal widzisz starą wersję, zamknij i otwórz planer ponownie w Safari z internetem. Do zainstalowania: **Udostępnij → Dodaj do ekranu początkowego**.
 4. Przed usuwaniem ikony lub czyszczeniem danych: **Nasze → Eksport JSON**. Notatki, ulubione, checklista i budżet są osobne dla każdego urządzenia, bez automatycznej synchronizacji. Migracja odczytuje poprzednie wersje na tym samym adresie. Zmiana adresu wymaga eksportu/importu.
+
+## Dzisiaj w trasie i budżet
+
+- Na ekranie startowym pojawia się następny punkt harmonogramu w czasie Wysp Kanaryjskich; planer nie odczytuje GPS.
+- **Nasze → Budżet**: przelicznik z oficjalnej tabeli A NBP, pobierany przy otwarciu widoku i odświeżany co około 30 minut, gdy jest otwarty. Kurs NBP jest publikowany w dni robocze, a urządzenie może wyświetlić datowany ostatni kurs bez sieci. Wydatki nie są przeliczane ponownie po zmianie kursu. Jeśli podasz faktyczne PLN z karty, zapiszemy tę kwotę zamiast szacunku.
 
 ## Pogoda i mapa
 
