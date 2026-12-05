@@ -1,0 +1,18 @@
+{
+  "name": "Hipoteka · Plan do zera",
+  "short_name": "Hipoteka",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#122a28",
+  "theme_color": "#122a28",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
