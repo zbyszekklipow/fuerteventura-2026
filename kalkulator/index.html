@@ -63,13 +63,13 @@ const directiveKey='hipoteka-dyspozycje-v1';
 let directiveState={month:'',actual:{}},currentDirective=null;
 try{const d=JSON.parse(localStorage.getItem(directiveKey)||'{}');if(d&&typeof d==='object')directiveState={month:typeof d.month==='string'?d.month:'',actual:d.actual&&typeof d.actual==='object'?d.actual:{}}}catch{}
 function persistDirective(){try{localStorage.setItem(directiveKey,JSON.stringify(directiveState))}catch{}}
-function refreshDirective(c){
+function refreshDirective(c,keepInput=false){
 const sel=$('directiveMonth'),rows=result?.rows||[];
 if(!c||!rows.length){sel.replaceChildren();currentDirective=null;for(const k of ['directiveExtra','directiveBank','directiveTotal','directiveDrop','directiveNext'])$(k).textContent='—';$('directiveStatus').textContent='Uzupełnij poprawne parametry kredytu.';$('actualBank').value='';for(const k of ['copyDirective','prevDirective','nextDirective','settle','actualBank','directiveMonth','lockBudget'])$(k).disabled=true;return}
 $('actualBank').disabled=false;sel.disabled=false;$('lockBudget').disabled=false;
 const wanted=directiveState.month,ix=rows.findIndex(r=>r.date===wanted),i=ix<0?0:ix,row=rows[i],next=rows[i+1],prev=rows[i-1];
 sel.replaceChildren(...rows.map(r=>new Option(date(r.date),r.date)));sel.value=row.date;directiveState.month=row.date;
-const actual=directiveState.actual[row.date];$('actualBank').value=Number.isFinite(actual)&&actual>=0?actual:'';
+const actual=directiveState.actual[row.date];if(!keepInput)$('actualBank').value=Number.isFinite(actual)&&actual>=0?actual:'';
 const bank=Number.isFinite(actual)&&actual>=0?actual:row.bank,opening=i===0?c.balance:prev.b,due=Math.round((opening+row.it)*100)/100;
 const total=Math.round(Math.min(due,c.mode==='fixed'?Math.max(bank,c.amount):bank+c.amount)*100)/100;
 const extra=Math.max(0,Math.round((total-bank)*100)/100);
@@ -84,7 +84,7 @@ persistDirective();
 $('directiveMonth').onchange=()=>{directiveState.month=$('directiveMonth').value;$('copyStatus').textContent='';refreshDirective(read())};
 function moveDirective(delta){if(!result)return;const i=result.rows.findIndex(r=>r.date===directiveState.month),next=result.rows[i+delta];if(next){directiveState.month=next.date;$('copyStatus').textContent='';refreshDirective(read())}}
 $('prevDirective').onclick=()=>moveDirective(-1);$('nextDirective').onclick=()=>moveDirective(1);
-$('actualBank').oninput=()=>{if(!result)return;const value=$('actualBank').value,amount=Number(value);if(value===''||!Number.isFinite(amount)||amount<0)delete directiveState.actual[directiveState.month];else directiveState.actual[directiveState.month]=Math.round(amount*100)/100;$('copyStatus').textContent='';refreshDirective(read())};
+$('actualBank').oninput=()=>{if(!result)return;const value=$('actualBank').value,amount=Number(value);if(value===''||!Number.isFinite(amount)||amount<0)delete directiveState.actual[directiveState.month];else directiveState.actual[directiveState.month]=Math.round(amount*100)/100;$('copyStatus').textContent='';refreshDirective(read(),true)};
 $('copyDirective').onclick=async()=>{if(!currentDirective)return;const value=currentDirective.extra.toFixed(2).replace('.',',');try{await navigator.clipboard.writeText(value);$('copyStatus').textContent='Skopiowano: '+value+' zł.'}catch{$('copyStatus').textContent='Kwota do ręcznego skopiowania: '+value+' zł.'}};
 $('lockBudget').onclick=()=>{if(!result)return;const c=read(),r=result.rows[0];if(c.mode==='extra'){$('amount').value=Math.round((r.bank+c.amount)*100)/100;$('mode').value='fixed';update()}else{$('copyStatus').textContent='Stały miesięczny budżet jest już aktywny.'}};
 $('settle').onclick=()=>{if(!result||directiveState.month!==result.rows[0].date||result.rows.length<2)return;const balance=$('settleBalance').value,payment=$('settlePayment').value,capital=$('settleCapital').value;if(balance===''||!Number.isFinite(Number(balance))||Number(balance)<=0||Number(balance)>read().balance||payment!==''&&(!Number.isFinite(Number(payment))||Number(payment)<=0)||capital!==''&&(payment===''||!Number.isFinite(Number(capital))||Number(capital)<0||Number(capital)>Number(payment))){$('settleStatus').textContent='Wpisz prawidłowe dodatnie saldo po wpłatach oraz, opcjonalnie, poprawną następną ratę. Saldo 0 oznacza zakończenie kredytu — potwierdź je w banku.';return}const next=result.rows[1].date;if(!confirm('Zapisać rzeczywiste saldo i ustawić '+date(next)+' jako najbliższą ratę?'))return;
