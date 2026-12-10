@@ -5,6 +5,11 @@ const places={
     28.159,
     -14.229
   ],
+  "tindayaVillage": ["Tindaya · okolica kaplicy w wiosce", 28.58644, -13.97873],
+  "lajaresField": ["Lajares · okolica boiska", 28.68014, -13.93288],
+  "coloradaBase": ["Montaña Colorada · podnóże (obszar)", 28.693, -13.926],
+  "corralejoCity": ["Corralejo · dojazd do miasta", 28.7335, -13.8700],
+  "popCity": ["Popcorn Beach · Calle del Viejo 2, Corralejo", 28.730587, -13.861384],
   "faro": [
     "Faro del Tostón",
     28.714,
@@ -362,99 +367,74 @@ const days=[
     "id": 3,
     "date": "2026-12-10",
     "weekday": "Czwartek",
-    "title": "Północna pętla",
+    "title": "Tindaya, wulkany i Corralejo",
     "en": "Desert & volcanoes",
-    "area": "Północ · 200–230 km",
-    "drive": "3,5–4 h",
-    "walk": "5–8 km",
+    "area": "Północ wyspy",
+    "drive": "Trasa samochodowa",
+    "walk": "Szlak wulkaniczny i krótkie dojścia",
     "color": "#bc7045",
     "photo": "dun",
-    "summary": "Latarnia, turkusowe zatoki, krater wulkanu i pustynia nad Atlantykiem.",
+    "completed": true,
+    "summary": "Widok na Tindayę z wioski, szlak u stóp Montaña Colorada do krateru Calderón Hondo, miejska Popcorn Beach i wydmy Corralejo.",
     "route": [
       "h",
-      "faro",
-      "concha",
-      "cot",
-      "calpark",
+      "tindayaVillage",
+      "lajaresField",
+      "corralejoCity",
       "dun",
       "h"
     ],
     "stops": [
       [
-        "faro",
-        "09:40–10:30",
-        "Latarnia Faro del Tostón",
-        "Czerwono-biała latarnia i pola czarnej lawy."
+        "tindayaVillage",
+        "Rano",
+        "Tindaya – widok z wioski",
+        "Górę oglądaliśmy z wioski, bez wchodzenia na szczyt."
       ],
       [
-        "concha",
-        "10:40–11:30",
-        "Laguny Los Lagos i Playa de la Concha",
-        "Jasny piasek i spokojne zatoki."
-      ],
-      [
-        "cot",
-        "11:40–12:45",
-        "El Cotillo",
-        "Stary port, spacer i lunch."
+        "coloradaBase",
+        "Szlak z Lajares",
+        "Montaña Colorada – podnóże",
+        "Zostawiliśmy auto przy boisku w Lajares i przeszliśmy szlakiem u stóp Montaña Colorada, bez wejścia na szczyt."
       ],
       [
         "cal",
-        "13:10–15:10",
-        "Calderón Hondo",
-        "Początek szlaku przy Calle Majanicho. Tylko dozwolony postój. Od auta idź oznakowaną ścieżką."
+        "Szlak z Lajares",
+        "Calderón Hondo – krater",
+        "Doszliśmy do krateru, a potem wróciliśmy pieszo do auta w Lajares."
+      ],
+      [
+        "popCity",
+        "Po trekkingu",
+        "Popcorn Beach – miejska plaża w Corralejo",
+        "Calle del Viejo 2. To ten miejski punkt z Map Google, nie filmowa plaża Bajo de la Burra."
       ],
       [
         "dun",
-        "15:40–17:00",
+        "Na koniec",
         "Wydmy Corralejo",
-        "Pustynny krajobraz; zostaw czas na zdjęcia."
+        "Po plaży pojechaliśmy na wydmy, a potem wróciliśmy do hotelu w Costa Calma."
       ]
     ],
     "timeline": [
       [
-        "07:30",
-        "Śniadanie"
+        "Rano",
+        "Tindaya: widok na górę z wioski"
       ],
       [
-        "08:00",
-        "Wyjazd"
+        "Następnie",
+        "Postój przy boisku w Lajares → podnóże Montaña Colorada → krater Calderón Hondo → pieszo z powrotem do auta"
       ],
       [
-        "09:40–10:30",
-        "Latarnia Faro del Tostón"
+        "Po trekkingu",
+        "Miejska Popcorn Beach w Corralejo przy Calle del Viejo 2"
       ],
       [
-        "10:40–11:30",
-        "Laguny Los Lagos i Playa de la Concha"
-      ],
-      [
-        "11:40–12:45",
-        "El Cotillo"
-      ],
-      [
-        "13:10–15:10",
-        "Calderón Hondo"
-      ],
-      [
-        "15:40–17:00",
-        "Wydmy Corralejo — nie odkładajcie na później"
-      ],
-      [
-        "17:00–18:45",
-        "Powrót"
-      ],
-      [
-        "19:00",
-        "Kolacja"
+        "Na koniec",
+        "Wydmy Corralejo → powrót do hotelu w Costa Calma"
       ]
     ],
-    "note": "Najdłuższa trasa. Trekking na Calderón Hondo ok. 5 km. Parkuj przy asfalcie. Lunch w El Cotillo; powrót na kolację przed 20:00.",
-    "guide": [
-      "El Cotillo i La Concha → krater Calderón Hondo → wydmy Corralejo za dnia.",
-      "Wyjazd ok. 08:00, porywy na kraterze, dojazd do szlaku od asfaltu i zapas światła na wydmy.",
-      "Przy poślizgu skróćcie postój przy Faro del Tostón lub lunch. Przy silnych porywach odpuśćcie krater. Nie przekładajcie wydm na sobotę z maratonem."
-    ]
+    "note": "Zapis faktycznej trasy z 10 grudnia. Nie odwiedziliśmy El Cotillo ani latarni Faro del Tostón. Miejska Popcorn Beach nie jest plażą Bajo de la Burra."
   },
   {
     "id": 4,
