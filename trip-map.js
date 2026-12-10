@@ -39,7 +39,9 @@ const tripMap = (() => {
     gui:['Mirador de Guise y Ayose, Betancuria','drive','Postój wyłącznie w zatoce widokowej przy FV-30.'],
     bet:['Aparcamiento del Convento de San Buenaventura, Betancuria','drive','Z parkingu do centrum idź pieszo.'],
     pen:['Mirador del Risco de las Peñas, Fuerteventura','drive','Opcjonalnie. Pomiń, jeśli tracisz zapas na sobotni zwrot auta.'],
-    paj:['Pájara, Fuerteventura','drive','Punkt przejazdowy, nie doliczaj postoju w planie podstawowym.'],
+    sica:['Aparcamiento Mirador Astronómico de Sicasumbre, FV-605, Fuerteventura','drive','Postój przy FV-605, dalej dojście pieszo na punkt widokowy.'],
+    tisc:['Centro de Interpretación de Los Molinos, Tiscamanita','drive','Punkt orientacyjny przy tradycyjnym wiatraku w Tiscamanicie.','https://museosfuerteventura.com/museos/tiscamanita-los-molinos/'],
+    paj:['Pájara, Fuerteventura','drive','Punkt orientacyjny w miejscowości. Jeśli planujesz postój, parkuj zgodnie ze znakami.'],
     aju:['28.398900,-14.154700','drive','Jedź FV-621 do wsi. Od plaży do jaskiń pieszo tylko jeśli szlak jest otwarty.',sources.aju],
     ajucave:['Cuevas de Ajuy, Fuerteventura','walk','Szlak od plaży, około 15–20 min w jedną stronę. Odpuść przy zamknięciu lub niebezpiecznych warunkach.',sources.aju],
     cof:['Playa de Cofete, Fuerteventura','tour','Tylko potwierdzony transport 4×4 lub autobus 111 z Morro Jable. Nie używaj auta CICAR.'],
@@ -48,7 +50,7 @@ const tripMap = (() => {
   };
   const dayLegs={
     1:[['drive',['h','cicar','zoo'],'CICAR → parking Oasis Wildlife'],['drive',['zoo','laj','par'],'La Lajita → La Pared'],['drive',['par','h'],'Powrót do bazy']],
-    2:[['drive',['h','mor'],'Parking przy promenadzie Morro Jable'],['walk',['mor','light'],'Promenada → latarnia'],['drive',['mor','sotpark'],'FV-2 → dostęp do laguny'],['walk',['sotpark','sot'],'Dojście do laguny'],['walk',['h','esm'],'Playa Esmeralda z hotelu']],
+    2:[['drive',['h','mor'],'Parking przy promenadzie Morro Jable'],['walk',['mor','light'],'Promenada → latarnia'],['drive',['mor','sotpark'],'FV-2 → dostęp do laguny'],['walk',['sotpark','sot'],'Dojście do laguny'],['drive',['sotpark','sica'],'Z Playa de la Barca do Sicasumbre'],['drive',['sica','paj','tisc'],'Pájara → wiatrak w Tiscamanicie'],['drive',['tisc','h'],'Powrót do Costa Calma']],
     3:[['drive',['h','faro','concha','cot'],'El Cotillo i latarnia'],['drive',['cot','calpark'],'Dojazd do początku szlaku'],['walk',['calpark','cal'],'Calderón Hondo pieszo'],['drive',['calpark','dun','h'],'Wydmy z FV-1 → powrót']],
     4:[['drive',['h','port'],'Parking w Corralejo'],['walk',['port','pier'],'Z parkingu do Nortour'],['ferry',['pier','lobpier'],'Prom Nortour (sprawdź bilety)'],['walk',['lobpier','lob'],'Przystań → El Puertito'],['walk',['lobpier','lc'],'Przystań → Playa de la Concha'],['walk',['port','pop'],'Punta Elena po powrocie']],
     5:[['drive',['h','gui','bet'],'Guise y Ayose → Betancuria'],['drive',['bet','paj','aju'],'Przez Pájarę → parking Ajuy'],['walk',['aju','ajucave'],'Jaskinie pieszo, opcjonalnie'],['drive',['aju','cicar'],'Najważniejsze: zwrot w Costa Calma']],

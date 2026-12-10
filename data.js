@@ -90,6 +90,8 @@ const places={
     28.394,
     -14.079
   ],
+  "sica": ["Mirador de Sicasumbre", 28.288, -14.160],
+  "tisc": ["Wiatrak · Tiscamanita", 28.3531, -14.0353],
   "paj": [
     "Pájara",
     28.35,
@@ -284,96 +286,77 @@ const days=[
     "id": 2,
     "date": "2026-12-09",
     "weekday": "Środa",
-    "title": "Plaże południa",
-    "en": "Chasing the ocean",
-    "area": "Południe · 65–85 km",
-    "drive": "ok. 1,5–2 h",
-    "walk": "4–6 km",
+    "title": "Od Morro Jable do Tiscamanity",
+    "en": "Coast & windmills",
+    "area": "Południe i interior",
+    "drive": "Trasa samochodowa",
+    "walk": "Promenada i krótkie dojścia",
     "color": "#147d86",
     "photo": "sot",
-    "summary": "Promenada i latarnia w Morro Jable, laguna Sotavento od Playa de la Barca oraz Esmeralda pieszo.",
+    "completed": true,
+    "summary": "Promenada i latarnia w Morro Jable, laguna Sotavento, Sicasumbre, Pájara i wiatrak w Tiscamanicie.",
     "route": [
       "h",
       "mor",
       "sotpark",
+      "sica",
+      "paj",
+      "tisc",
       "h"
     ],
     "stops": [
       [
         "mor",
-        "09:00–10:45",
-        "Morro Jable",
-        "Promenada i stara część miejscowości."
+        "Rano",
+        "Morro Jable – promenada",
+        "Spacer nad oceanem."
       ],
       [
         "light",
-        "09:00–10:45",
+        "Rano",
         "Faro de Morro Jable",
-        "Latarnia i spacer po plaży."
-      ],
-      [
-        "sotpark",
-        "11:30–12:05",
-        "Dojazd do Playa de la Barca",
-        "Z FV‑2 w stronę Paradisus. Zostaw auto tylko w miejscu, w którym wolno parkować, i dojście kontynuuj pieszo."
+        "Latarnia na Playa del Matorral."
       ],
       [
         "sot",
-        "12:15–13:45",
-        "Laguna Sotavento",
-        "Orientacyjne maksimum: 13:31 i 55 cm w najgłębszym punkcie według René Egli. To nie pomiar na żywo."
+        "W południe",
+        "Sotavento – Playa de la Barca",
+        "Laguna od strony Playa de la Barca, zgodnie z planem."
       ],
       [
-        "esm",
-        "15:30–17:30",
-        "Playa Esmeralda",
-        "Spacer z hotelu wzdłuż wybrzeża."
+        "sica",
+        "Po Sotavento",
+        "Mirador de Sicasumbre",
+        "Punkt widokowy na południe wyspy."
+      ],
+      [
+        "paj",
+        "Po Sicasumbre",
+        "Pájara",
+        "Przystanek w centrum miejscowości."
+      ],
+      [
+        "tisc",
+        "Na koniec",
+        "Tiscamanita – wiatrak",
+        "Tradycyjny wiatrak w Tiscamanicie."
       ]
     ],
     "timeline": [
       [
-        "07:30–08:15",
-        "Śniadanie"
+        "Rano",
+        "Promenada i latarnia w Morro Jable"
       ],
       [
-        "08:30",
-        "Wyjazd"
+        "W południe",
+        "Playa de la Barca i laguna Sotavento"
       ],
       [
-        "09:00–10:45",
-        "Morro Jable i latarnia"
-      ],
-      [
-        "11:30–12:05",
-        "Przejazd asfaltową trasą do Playa de la Barca i dojście do laguny"
-      ],
-      [
-        "12:15–13:45",
-        "Sotavento"
-      ],
-      [
-        "13:31",
-        "Prognozowane maksimum laguny"
-      ],
-      [
-        "14:00–15:00",
-        "Obiad w hotelu"
-      ],
-      [
-        "15:30–17:30",
-        "Playa Esmeralda pieszo"
-      ],
-      [
-        "18:00",
-        "Kolacja"
+        "Po południu",
+        "Mirador de Sicasumbre → Pájara → wiatrak w Tiscamanicie"
       ]
     ],
-    "note": "Jedź od FV‑2 w stronę Playa de la Barca. Nie wybieraj Risco del Paso jako celu autem: ostatni odcinek jest nieutwardzony. Nie przechodź przez zalany teren i nie myl prognozy wypełnienia laguny z warunkami na plaży.",
-    "guide": [
-      "Morro Jable i latarnia → Playa de la Barca i laguna Sotavento ok. 13:30 → Esmeralda pieszo.",
-      "Porywy, fale i suche przejście. Dojazd od FV‑2 do Playa de la Barca; nie kierujcie auta do Risco del Paso. 13:31 to szacunek maksimum laguny.",
-      "Gdy dojście jest zalane lub warunki są słabe, zostańcie na promenadzie w Morro Jable albo wybierzcie krótki spacer przy hotelu."
-    ]
+    "note": "To faktyczny przebieg 9 grudnia. Po Sotavento pojechaliśmy w głąb wyspy zamiast na Playa Esmeralda."
   },
   {
     "id": 3,
