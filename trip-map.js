@@ -2,6 +2,7 @@
 // Google Maps resolves exact named POIs when we do not have a verified entrance pin.
 // Coordinates on the map for named searches are labelled as area markers.
 const tripMap = (() => {
+  const officialHondoTrail='https://mapas.fuerteventuraturismo.es/es/fuerteventura-turismo/resource/sl-fv-2-lajares-calderon-hondo';
   const sources={
     cicar: 'https://www.cicar.com/ES/action/officeView/Costa-Calma',
     sot: 'https://www.rene-egli.com/es/windsurfing/ubicacion-y-clima/ubicacion/',
@@ -23,6 +24,11 @@ const tripMap = (() => {
     sotpark:['Paradisus by Meliá Fuerteventura, Playa de la Barca','drive','Punkt orientacyjny z FV-2. Korzystaj tylko z oznaczonego parkingu lub publicznej zatoki; nie wjeżdżaj na teren hotelu bez zgody.',sources.sot],
     sot:['Centro René Egli, Playa de la Barca, Fuerteventura','walk','Ostatni odcinek do laguny pieszo, od okolicy Paradisus.',sources.sot],
     esm:['Playa Esmeralda, Costa Calma','walk','Spacer z bazy; gdy zejście jest niedostępne, zawróć, zamiast schodzić po skale.'],
+    tindayaVillage:['Ermita de Nuestra Señora de la Caridad, Tindaya','drive','Widok na górę z wioski, bez podejścia na szczyt.'],
+    lajaresField:['Campo Municipal de Fútbol de Lajares','drive','Okolica postoju przy boisku; dalej pieszo Calle Majanicho i oznakowanym szlakiem.'],
+    coloradaBase:['Montaña Colorada, Lajares','walk','Pinezka poglądowa. Przejście u podnóża, nie wejście na szczyt.',officialHondoTrail,false,officialHondoTrail],
+    corralejoCity:['Avenida Juan Carlos I, Corralejo','drive','Punkt orientacyjny dojazdu do miasta, nie oznaczenie użytego miejsca parkingowego.'],
+    popCity:['Popcorn Beach, C. del Viejo 2, Corralejo, Las Palmas','walk','Miejska plaża przy Calle del Viejo 2, nie Bajo de la Burra.'],
     faro:['Faro del Tostón, El Cotillo','drive','Trzymaj się asfaltowej drogi od El Cotillo. Nie jedź skrótem przez szuter.'],
     concha:['Aparcamiento Playa de La Concha, El Cotillo','drive','Parking przy plaży, nie wjazd na piasek.'],
     cot:['Puerto de El Cotillo, Fuerteventura','drive','Zostaw auto legalnie na ulicy, spacer do starego portu.'],
@@ -51,7 +57,7 @@ const tripMap = (() => {
   const dayLegs={
     1:[['drive',['h','cicar','zoo'],'CICAR → parking Oasis Wildlife'],['drive',['zoo','laj','par'],'La Lajita → La Pared'],['drive',['par','h'],'Powrót do bazy']],
     2:[['drive',['h','mor'],'Parking przy promenadzie Morro Jable'],['walk',['mor','light'],'Promenada → latarnia'],['drive',['mor','sotpark'],'FV-2 → dostęp do laguny'],['walk',['sotpark','sot'],'Dojście do laguny'],['drive',['sotpark','sica'],'Z Playa de la Barca do Sicasumbre'],['drive',['sica','paj','tisc'],'Pájara → wiatrak w Tiscamanicie'],['drive',['tisc','h'],'Powrót do Costa Calma']],
-    3:[['drive',['h','faro','concha','cot'],'El Cotillo i latarnia'],['drive',['cot','calpark'],'Dojazd do początku szlaku'],['walk',['calpark','cal'],'Calderón Hondo pieszo'],['drive',['calpark','dun','h'],'Wydmy z FV-1 → powrót']],
+    3:[['drive',['h','tindayaVillage','lajaresField'],'Costa Calma → Tindaya → postój w Lajares'],['walk',['lajaresField','coloradaBase','cal'],'Szlak SL-FV 2: podnóże Montaña Colorada → Calderón Hondo → powrót do auta',officialHondoTrail],['drive',['lajaresField','corralejoCity'],'Lajares → Corralejo'],['walk',['corralejoCity','popCity'],'Dojście do miejskiej Popcorn Beach'],['drive',['corralejoCity','dun','h'],'Wydmy Corralejo → Costa Calma']],
     4:[['drive',['h','port'],'Parking w Corralejo'],['walk',['port','pier'],'Z parkingu do Nortour'],['ferry',['pier','lobpier'],'Prom Nortour (sprawdź bilety)'],['walk',['lobpier','lob'],'Przystań → El Puertito'],['walk',['lobpier','lc'],'Przystań → Playa de la Concha'],['walk',['port','pop'],'Punta Elena po powrocie']],
     5:[['drive',['h','gui','bet'],'Guise y Ayose → Betancuria'],['drive',['bet','paj','aju'],'Przez Pájarę → parking Ajuy'],['walk',['aju','ajucave'],'Jaskinie pieszo, opcjonalnie'],['drive',['aju','cicar'],'Najważniejsze: zwrot w Costa Calma']],
     6:[['tour',['h','mir','vil','cof'],'Cofete z osobnym transportem'],['walk',['h','esm'],'Plan B: Esmeralda pieszo']]
@@ -68,11 +74,12 @@ const tripMap = (() => {
     return 'https://www.google.com/maps/dir/?'+query;
   }
   const go=id=>{
+    if(endpoints[id]?.[5])return endpoints[id][5];
     const mode=endpoints[id]?.[1]??'walk';
     if(mode==='tour'||mode==='ferry')return directions([id],mode);
     return 'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',destination:target(id),travelmode:mode==='walk'?'walking':'driving',dir_action:'navigate'});
   };
-  const legHtml=d=>`<ol class="legs">${(dayLegs[d]??[]).map(([m,ids,t])=>`<li><span class="mode ${m}">${modes[m]}</span><span>${esc(t)}</span>${ext(directions(ids,m),m==='tour'||m==='ferry'?'Sprawdź ↗':'Otwórz ↗','leg-link')}</li>`).join('')}</ol>`;
+  const legHtml=d=>`<ol class="legs">${(dayLegs[d]??[]).map(([m,ids,t,url])=>`<li><span class="mode ${m}">${modes[m]}</span><span>${esc(t)}</span>${ext(url??directions(ids,m),url?'Mapa szlaku ↗':m==='tour'||m==='ferry'?'Sprawdź ↗':'Otwórz ↗','leg-link')}</li>`).join('')}</ol>`;
   let map=null,tileLayer=null,baseError=false;
   function reset(){if(map){map.remove();map=null;tileLayer=null}}
   function idsByDay(id){
