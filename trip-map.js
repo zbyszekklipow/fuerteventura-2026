@@ -3,6 +3,7 @@
 // Coordinates on the map for named searches are labelled as area markers.
 const tripMap = (() => {
   const officialHondoTrail='https://mapas.fuerteventuraturismo.es/es/fuerteventura-turismo/resource/sl-fv-2-lajares-calderon-hondo';
+  const officialPenitas='https://mapas.fuerteventuraturismo.es/es/fuerteventura-turismo/resource/sl-fv-27-vega-de-rio-palmas-presa-de-las-penitas';
   const sources={
     cicar: 'https://www.cicar.com/ES/action/officeView/Costa-Calma',
     sot: 'https://www.rene-egli.com/es/windsurfing/ubicacion-y-clima/ubicacion/',
@@ -46,12 +47,15 @@ const tripMap = (() => {
     lv:['Montaña La Caldera, Isla de Lobos','walk','Punkt opcjonalny. Omiń przy silnym wietrze lub gdy brakuje czasu.',sources.lobster],
     pop:['Rocky Point, Punta Elena, Corralejo','walk','Popcornowe kamyki można zobaczyć także tu. Bez jazdy szutrem do Bajo de la Burra.',sources.pop],
     gui:['Mirador de Guise y Ayose, Betancuria','drive','Postój wyłącznie w zatoce widokowej przy FV-30.'],
-    bet:['Aparcamiento del Convento de San Buenaventura, Betancuria','drive','Z parkingu do centrum idź pieszo.'],
-    pen:['Mirador del Risco de las Peñas, Fuerteventura','drive','Opcjonalnie. Pomiń, jeśli tracisz zapas na sobotni zwrot auta.'],
+    bet:['Parking de Betancuria, Calle Roberto Roldán 20, Betancuria','drive','Wybierz legalne miejsce na asfaltowej części parkingu; dalej pieszo.','https://www.aytobetancuria.org/mejoras-en-el-entorno-del-parking-municipal-de-betancuria-y-varias-calles-del-municipio/'],
+    pen:['Mirador del Risco de las Peñas, Fuerteventura','drive','Oznaczona zatoka przy FV-30, tylko bezpieczny postój na asfalcie.'],
     sica:['Aparcamiento Mirador Astronómico de Sicasumbre, FV-605, Fuerteventura','drive','Postój przy FV-605, dalej dojście pieszo na punkt widokowy.'],
     tisc:['Centro de Interpretación de Los Molinos, Tiscamanita','drive','Punkt orientacyjny przy tradycyjnym wiatraku w Tiscamanicie.','https://museosfuerteventura.com/museos/tiscamanita-los-molinos/'],
     paj:['Pájara, Fuerteventura','drive','Punkt orientacyjny w miejscowości. Jeśli planujesz postój, parkuj zgodnie ze znakami.'],
-    aju:['28.398900,-14.154700','drive','Jedź FV-621 do wsi. Od plaży do jaskiń pieszo tylko jeśli szlak jest otwarty.',sources.aju],
+    aju:['Calle El Mero, Ajuy, Fuerteventura','drive','Punkt orientacyjny przy asfaltowej ulicy, nie parking. Tylko dozwolony postój na asfalcie; bez piaszczystych placów i stanowisk autobusowych.','https://www.pajara.es/finalizada-la-primera-fase-del-proyecto-de-asfaltado-de-vias-urbanas-y-caminos-rurales-en-el-municipio-de-pajara/'],
+    vega:['Iglesia de Nuestra Señora de la Peña, Vega de Río Palmas','drive','Punkt orientacyjny w miejscowości. Parkuj legalnie na asfaltowej ulicy, dalej pieszo.',officialPenitas],
+    naturaleza:['Casa Naturaleza, Vega de Río Palmas','walk','Punkt na trasie pieszej, nie wskazanie miejsca do parkowania.',officialPenitas,false,officialPenitas],
+    malpaso:['Ermita de Malpaso, Barranco de Las Peñitas','walk','Biała kapliczka za zaporą; tylko pieszo, szlakiem, nie przez gruntowy parking.',officialPenitas,false,officialPenitas],
     ajucave:['Cuevas de Ajuy, Fuerteventura','walk','Szlak od plaży, około 15–20 min w jedną stronę. Odpuść przy zamknięciu lub niebezpiecznych warunkach.',sources.aju],
     cof:['Playa de Cofete, Fuerteventura','tour','Tylko potwierdzony transport 4×4 lub autobus 111 z Morro Jable. Nie używaj auta CICAR.'],
     mir:['Mirador de Cofete, Fuerteventura','tour','Punkt w ramach wycieczki, nie dojazd własnym autem.'],
@@ -62,7 +66,7 @@ const tripMap = (() => {
     2:[['drive',['h','mor'],'Parking przy promenadzie Morro Jable'],['walk',['mor','light'],'Promenada → latarnia'],['drive',['mor','sotpark'],'FV-2 → dostęp do laguny'],['walk',['sotpark','sot'],'Dojście do laguny'],['drive',['sotpark','sica'],'Z Playa de la Barca do Sicasumbre'],['drive',['sica','paj','tisc'],'Pájara → wiatrak w Tiscamanicie'],['drive',['tisc','h'],'Powrót do Costa Calma']],
     3:[['drive',['h','tindayaVillage','lajaresField'],'Costa Calma → Tindaya → postój w Lajares'],['walk',['lajaresField','coloradaBase','cal'],'Szlak SL-FV 2: podnóże Montaña Colorada → Calderón Hondo → powrót do auta',officialHondoTrail],['drive',['lajaresField','corralejoCity'],'Lajares → Corralejo'],['walk',['corralejoCity','popCity'],'Dojście do miejskiej Popcorn Beach'],['drive',['corralejoCity','dun','h'],'Wydmy Corralejo → Costa Calma']],
     4:[['drive',['h','port'],'Costa Calma → port w Corralejo'],['ferry',['pier','lobpier'],'11:15 · prom z Corralejo na Lobos'],['walk',['lobpier','lob','lagunitas','martino','lc','lobpier'],'Pętla piesza: przystań → El Puertito → Las Lagunitas → latarnia → Playa de la Concha → przystań',sources.lobster],['ferry',['lobpier','pier'],'14:20 · prom z Lobos do Corralejo'],['drive',['port','h'],'Prosto do hotelu w Costa Calma'],['walk',['h','hotelBeach'],'Dojście na pobliską plażę (obszar)']],
-    5:[['drive',['h','gui','bet'],'Guise y Ayose → Betancuria'],['drive',['bet','paj','aju'],'Przez Pájarę → parking Ajuy'],['walk',['aju','ajucave'],'Jaskinie pieszo, opcjonalnie'],['drive',['aju','cicar'],'Najważniejsze: zwrot w Costa Calma']],
+    5:[['drive',['h','paj','aju'],'Costa Calma → FV-605 → FV-621 → asfaltowa ulica w Ajuy'],['walk',['aju','ajucave'],'Plaża → klify i jaskinie, jeśli dojście otwarte','https://www.visitfuerteventura.com/espacios-naturales/fuerteventura/monumento-natural-de-ajuy/'],['drive',['aju','paj','pen','vega'],'Ajuy → Risco de las Peñas → postój w Vega'],['walk',['vega','naturaleza','malpaso'],'Vega → Casa Naturaleza → zapora i kapliczka Malpaso → powrót pieszo',officialPenitas],['drive',['vega','bet','gui'],'Betancuria → Guise y Ayose'],['drive',['gui','paj','h'],'Powrót głównymi drogami przez Pájarę do hotelu']],
     6:[['tour',['h','mir','vil','cof'],'Cofete z osobnym transportem'],['walk',['h','esm'],'Plan B: Esmeralda pieszo']]
   };
   const modes={drive:'Auto',walk:'Pieszo',ferry:'Prom',tour:'4×4 / autobus'};

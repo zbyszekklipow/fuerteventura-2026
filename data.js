@@ -95,11 +95,14 @@ const places={
   ],
   "pen": [
     "Mirador del Risco de las Peñas",
-    28.394,
-    -14.079
+    28.37967,
+    -14.0954
   ],
   "sica": ["Mirador de Sicasumbre", 28.288, -14.160],
   "tisc": ["Wiatrak · Tiscamanita", 28.3531, -14.0353],
+  "vega": ["Kościół w Vega de Río Palmas · okolica postoju", 28.39303, -14.07151],
+  "naturaleza": ["Casa Naturaleza · dojście", 28.39409, -14.08668],
+  "malpaso": ["Kapliczka Malpaso · Las Peñitas", 28.38881, -14.10289],
   "paj": [
     "Pájara",
     28.35,
@@ -537,107 +540,113 @@ const days=[
     "id": 5,
     "date": "2026-12-12",
     "weekday": "Sobota",
-    "title": "Góry i dzikie wybrzeże",
+    "title": "Ajuy i Las Peñitas: czarny piasek, klify i kapliczka",
     "en": "Into the mountains",
-    "area": "Centrum i zachód · 120–140 km",
-    "drive": "2,5–3 h",
-    "walk": "ok. 2–4 km",
+    "area": "Centrum i zachód · ok. 110–115 km autem",
+    "drive": "ok. 2,5 h bez postojów",
+    "walk": "Las Peñitas: ok. 7 km z kościoła w Vega",
     "color": "#956945",
     "photo": "aju",
-    "summary": "Betancuria i czarna plaża w Ajuy, potem zwrot auta w Costa Calma około 13:15.",
+    "summary": "Ajuy → Risco de las Peñas → wąwóz i kapliczka Las Peñitas → Betancuria → Guise y Ayose. Pełna pętla z kolacją w hotelu; auto oddajecie w niedzielę.",
     "route": [
       "h",
-      "gui",
-      "bet",
       "paj",
       "aju",
-      "cicar"
+      "pen",
+      "vega",
+      "bet",
+      "gui",
+      "h"
     ],
     "stops": [
       [
-        "gui",
-        "09:00–09:15",
-        "Mirador de Guise y Ayose",
-        "Krótki postój na zdjęcia."
-      ],
-      [
-        "bet",
-        "09:25–10:15",
-        "Betancuria",
-        "Spacer po historycznym centrum."
+        "aju",
+        "09:15–10:45",
+        "Ajuy: czarna plaża, klify i jaskinie",
+        "Jedźcie FV‑605 w stronę Pájary i FV‑621 do Ajuy. Calle El Mero to punkt orientacyjny, nie parking: zostawcie auto tylko w dozwolonym miejscu na asfaltowej ulicy. Po czarnej plaży wejdźcie na oznakowaną ścieżkę nad klifami: wydmy kopalne i dawne piece wapienne, a jaskinie na końcu tylko przy otwartym i suchym dojściu poza zasięgiem fal. Bez kąpieli."
       ],
       [
         "pen",
-        "10:35–10:45 · opcjonalnie",
-        "Mirador del Risco de las Peñas",
-        "Pomiń, jeśli tracisz zapas czasu."
+        "11:10–11:25",
+        "Risco de las Peñas: panorama doliny",
+        "Krótki postój w oznaczonej zatoce przy FV‑30 tylko na legalnym miejscu na asfalcie. Przy słabej widoczności albo braku bezpiecznego miejsca jedźcie prosto do Vega."
       ],
       [
-        "paj",
-        "Przejazdem",
-        "Pájara",
-        "Bez postoju w planie podstawowym."
+        "malpaso",
+        "11:45–13:45 · priorytet, czas orientacyjny",
+        "Barranco de las Peñitas: wąwóz i biała kapliczka",
+        "Postój na legalnym asfalcie przy kościele Nuestra Señora de la Peña w Vega de Río Palmas. Przejdźcie bezpiecznie przez FV‑30, idźcie w stronę Casa Naturaleza i dalej oznakowanym szlakiem ku zaporze. Biała Ermita de la Peña (Malpaso) leży za zaporą; kadr z kamiennych schodów pokazuje kapliczkę między skałami. Na trasie warto też sfotografować palmy przy Casa Naturaleza i warstwy skał z bezpiecznego miejsca na szlaku. Od kościoła liczcie około 7 km w obie strony i 2–2,5 h ze zdjęciami; 3,5–4 km to krótszy wariant od okolicy Casa Naturaleza, tylko jeśli znajdziecie legalny asfaltowy postój. Nie jedźcie na gruntowy „Parking Ermita”, nie wchodźcie na krawędź zapory. Skalny łuk Arco nie jest częścią trasy."
       ],
       [
-        "aju",
-        "11:10–12:05",
-        "Ajuy – czarna plaża i jaskinie",
-        "Dojazd FV‑621. Parkuj tylko legalnie, zgodnie z umową; wjazd na gruntowy parking pomiń, jeśli umowa go nie dopuszcza. Jaskinie pieszo tylko przy otwartym szlaku. Wyjazd najpóźniej o 12:05."
+        "bet",
+        "14:15–15:30 · po wąwozie",
+        "Betancuria: centrum i Santa María",
+        "Parking miejski przy Calle Roberto Roldán 20: wybierzcie miejsce na utwardzonej asfaltowej części. Przejdźcie przez plac, boczne uliczki i zobaczcie Santa María z zewnątrz. Przy mocnej calimie zamiast panoramy możecie zajrzeć do muzeum archeologicznego."
       ],
       [
-        "cicar",
-        "ok. 13:15",
-        "Zwrot samochodu CICAR",
-        "Potwierdź wcześniejszy zwrot przy odbiorze. Biuro w sobotę zamyka się o 14:00."
+        "gui",
+        "15:45–16:05",
+        "Guise y Ayose",
+        "Posągi i panorama przy FV‑30. Tylko legalny postój na asfalcie. Przy dużym poślizgu albo słabej widoczności jedźcie prosto do hotelu."
       ]
     ],
     "timeline": [
       [
-        "07:30",
-        "Śniadanie"
+        "08:15",
+        "Wyjazd po śniadaniu z hotelu w Costa Calma"
       ],
       [
-        "08:00",
-        "Wyjazd z Costa Calma"
+        "09:15–10:45",
+        "Ajuy: czarna plaża → klify → jaskinie, jeśli dostępne"
       ],
       [
-        "09:00–09:15",
-        "Mirador de Guise y Ayose"
+        "11:10–11:25",
+        "Risco de las Peñas: kadr na dolinę"
       ],
       [
-        "09:25–10:15",
-        "Betancuria"
+        "11:45–13:45",
+        "Vega de Río Palmas → Casa Naturaleza → Las Peñitas i kapliczka Malpaso. Jeśli potrzeba, doliczcie do 30 min na szlak i zdjęcia."
       ],
       [
-        "10:35–10:45",
-        "Opcjonalnie: Mirador del Risco de las Peñas"
+        "14:15–15:30",
+        "Betancuria: centrum i Santa María; czas przesuńcie, jeśli wąwóz potrwa dłużej"
       ],
       [
-        "Przejazdem",
-        "Pájara"
+        "15:45–16:05",
+        "Guise y Ayose, jeśli jest widoczność i zapas"
       ],
       [
-        "11:10–12:05",
-        "Ajuy; wyjazd najpóźniej o 12:05"
-      ],
-      [
-        "12:50–13:15",
-        "Tankowanie, jeśli wymaga tego umowa, i dojazd do CICAR"
-      ],
-      [
-        "ok. 13:15",
-        "Planowany zwrot; celuj najpóźniej w 13:30"
-      ],
-      [
-        "Po zwrocie",
-        "Obiad w Costa Calma"
+        "Po ostatnim postoju",
+        "Powrót głównymi drogami i kolacja w hotelu"
       ]
     ],
-    "note": "Cel zwrotu: około 13:15 w Costa Calma (najpóźniej planuj 13:30). W rezerwacji 16:00, ale biuro deklaruje w sobotę zamknięcie o 14:00. Wcześniejszy zwrot uzgodnijcie przy odbiorze. Jeśli brak zapasu, pomiń Risco, a w Ajuy zostań przy czarnej plaży.",
+    "note": "Jeździcie i parkujecie wyłącznie na asfalcie. Zabierzcie wodę i prowiant, bez powrotu do hotelu na obiad. Sobotniego zwrotu auta nie ma; według Waszej aktualizacji oddajecie je w niedzielę.",
     "guide": [
-      "Guise y Ayose → Betancuria → czarna plaża w Ajuy. Wyjazd z Ajuy do 12:05, zwrot auta ok. 13:15.",
-      "Stan FV‑30/FV‑621, dostęp do szlaku i fale w Ajuy. Pilnujcie zapasu na tankowanie oraz sobotniego zamknięcia CICAR o 14:00.",
-      "Jeśli tracicie czas, pomińcie Risco de las Peñas. Jeśli szlak zamknięty lub warunki złe, zostańcie przy czarnej plaży. Lunch po zwrocie auta."
+      "Zachowajcie Las Peñitas z kapliczką jako priorytet, zwłaszcza jeśli Ajuy zajmie więcej czasu.",
+      "Rano sprawdźcie fale i oznakowanie w Ajuy, widoczność przy calimie oraz stan szlaku. Podane pory są orientacyjne.",
+      "Jeśli jaskinie zamknięte, zostańcie na bezpiecznej części ścieżki nad klifami. Jeśli panoramy zasłania pył, skróćcie postoje widokowe i zajrzyjcie do muzeum w Betancurii. Przy dużym zapyleniu nie forsujcie marszu."
+    ],
+    "resources": [
+      [
+        "Ajuy: klify i jaskinie ↗",
+        "https://www.visitfuerteventura.com/espacios-naturales/fuerteventura/monumento-natural-de-ajuy/"
+      ],
+      [
+        "AEMET: morze w Ajuy ↗",
+        "https://www.aemet.es/es/eltiempo/prediccion/playas?l=3501501"
+      ],
+      [
+        "Oficjalny szlak SL‑FV 27 ↗",
+        "https://mapas.fuerteventuraturismo.es/es/fuerteventura-turismo/resource/sl-fv-27-vega-de-rio-palmas-presa-de-las-penitas"
+      ],
+      [
+        "Parking miejski w Betancurii ↗",
+        "https://www.google.com/maps/search/?api=1&query=Parking+De+Betancuria&query_place_id=ChIJbQuBQ3S7RwwRK9khlutwG68"
+      ],
+      [
+        "Muzeum archeologiczne · godziny ↗",
+        "https://museosfuerteventura.com/museos/museo-arqueologico-de-fuerteventura/"
+      ]
     ]
   },
   {
