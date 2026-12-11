@@ -492,6 +492,14 @@ const days=[
     ],
     "timeline": [
       [
+        "08:15",
+        "Wyjazd z hotelu w Costa Calma"
+      ],
+      [
+        "09:40",
+        "Parkowanie w Corralejo"
+      ],
+      [
         "11:15",
         "Prom z Corralejo na Islote de Lobos"
       ],
@@ -504,8 +512,16 @@ const days=[
         "Prom z Lobos do Corralejo"
       ],
       [
-        "Po powrocie",
-        "Prosto do hotelu w Costa Calma i kąpiel w oceanie na pobliskiej plaży"
+        "15:00",
+        "Wyjazd z Corralejo prosto do hotelu"
+      ],
+      [
+        "16:30",
+        "Parkowanie przy hotelu w Costa Calma"
+      ],
+      [
+        "Po powrocie do hotelu",
+        "Kąpiel w oceanie na pobliskiej plaży"
       ]
     ],
     "note": "Zapis faktycznej trasy z 11 grudnia. Po rejsie wróciliśmy od razu do Costa Calma, bez dodatkowych przystanków."
