@@ -39,6 +39,9 @@ const tripMap = (() => {
     pier:['Naviera Nortour, Muelle de Corralejo','walk','Terminalu szukaj przy Muelle de Corralejo, naprzeciw baru Lonja; sprawdź wskazówki przewoźnika.',sources.pier],
     lobpier:['Muelle de Isla de Lobos','ferry','Po przypłynięciu przesiadka na spacer.',sources.lobster],
     lob:['El Puertito, Isla de Lobos','walk','Z przystani idź w prawo; powrót ze sporym zapasem na prom.',sources.lobster],
+    lagunitas:['Las Lagunitas, Islote de Lobos','walk','Odcinek pieszy po wschodniej stronie wyspy.',sources.lobster],
+    martino:['Faro de Punta Martiño, Islote de Lobos','walk','Latarnia na północy wyspy, punkt zwrotny pętli.',sources.lobster],
+    hotelBeach:['Playa de Costa Calma, Fuerteventura','walk','Orientacyjna okolica hotelu, nie dokładne miejsce kąpieli.','https://www.visitfuerteventura.com/pl/plaze/fuerteventura/plaza-costa-calma/'],
     lc:['Playa de la Concha, Isla de Lobos','walk','Od przystani w lewo; wybierz oznaczoną ścieżkę.',sources.lobster],
     lv:['Montaña La Caldera, Isla de Lobos','walk','Punkt opcjonalny. Omiń przy silnym wietrze lub gdy brakuje czasu.',sources.lobster],
     pop:['Rocky Point, Punta Elena, Corralejo','walk','Popcornowe kamyki można zobaczyć także tu. Bez jazdy szutrem do Bajo de la Burra.',sources.pop],
@@ -58,7 +61,7 @@ const tripMap = (() => {
     1:[['drive',['h','cicar','zoo'],'CICAR → parking Oasis Wildlife'],['drive',['zoo','laj','par'],'La Lajita → La Pared'],['drive',['par','h'],'Powrót do bazy']],
     2:[['drive',['h','mor'],'Parking przy promenadzie Morro Jable'],['walk',['mor','light'],'Promenada → latarnia'],['drive',['mor','sotpark'],'FV-2 → dostęp do laguny'],['walk',['sotpark','sot'],'Dojście do laguny'],['drive',['sotpark','sica'],'Z Playa de la Barca do Sicasumbre'],['drive',['sica','paj','tisc'],'Pájara → wiatrak w Tiscamanicie'],['drive',['tisc','h'],'Powrót do Costa Calma']],
     3:[['drive',['h','tindayaVillage','lajaresField'],'Costa Calma → Tindaya → postój w Lajares'],['walk',['lajaresField','coloradaBase','cal'],'Szlak SL-FV 2: podnóże Montaña Colorada → Calderón Hondo → powrót do auta',officialHondoTrail],['drive',['lajaresField','corralejoCity'],'Lajares → Corralejo'],['walk',['corralejoCity','popCity'],'Dojście do miejskiej Popcorn Beach'],['drive',['corralejoCity','dun','h'],'Wydmy Corralejo → Costa Calma']],
-    4:[['drive',['h','port'],'Parking w Corralejo'],['walk',['port','pier'],'Z parkingu do Nortour'],['ferry',['pier','lobpier'],'Prom Nortour (sprawdź bilety)'],['walk',['lobpier','lob'],'Przystań → El Puertito'],['walk',['lobpier','lc'],'Przystań → Playa de la Concha'],['walk',['port','pop'],'Punta Elena po powrocie']],
+    4:[['drive',['h','port'],'Costa Calma → port w Corralejo'],['ferry',['pier','lobpier'],'11:15 · prom z Corralejo na Lobos'],['walk',['lobpier','lob','lagunitas','martino','lobpier'],'Pętla piesza: przystań → El Puertito → Las Lagunitas → latarnia → drugim szlakiem do przystani',sources.lobster],['ferry',['lobpier','pier'],'14:20 · prom z Lobos do Corralejo'],['drive',['port','h'],'Prosto do hotelu w Costa Calma'],['walk',['h','hotelBeach'],'Dojście na pobliską plażę (obszar)']],
     5:[['drive',['h','gui','bet'],'Guise y Ayose → Betancuria'],['drive',['bet','paj','aju'],'Przez Pájarę → parking Ajuy'],['walk',['aju','ajucave'],'Jaskinie pieszo, opcjonalnie'],['drive',['aju','cicar'],'Najważniejsze: zwrot w Costa Calma']],
     6:[['tour',['h','mir','vil','cof'],'Cofete z osobnym transportem'],['walk',['h','esm'],'Plan B: Esmeralda pieszo']]
   };
