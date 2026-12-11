@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wednesdayStopKeys=['2-0','2-1','2-3','2-sica','2-paj','2-tisc'];
 const thursdayStopKeys=['3-tindaya','3-colorada','3-3','3-popcity','3-4'];
-const fridayStopKeys=['4-0','4-lagunitas','4-martino','4-hotelbeach'];
+const fridayStopKeys=['4-0','4-lagunitas','4-martino','4-laconcha','4-hotelbeach'];
 const stopKey=(d,i)=>d.id===4?fridayStopKeys[i]:d.id===2?wednesdayStopKeys[i]:d.id===3?thursdayStopKeys[i]:d.id===6&&i===0?'6-esm':d.id===5&&i===5?'6-0':`${d.id}-${i}`;
 const checkKey=i=>[1,6,8].includes(i)?`plan-41-${i}`:i;
 const initial={filmVisited:{},checked:{},visited:{},favorites:{},expenses:[],notes:{},budget:450};
@@ -10,7 +10,7 @@ const stopMigration={"1-0": "3-0", "1-1": "3-1", "1-2": "3-2", "1-3": "3-3", "1-
 function migrateV2(s){const out={...initial,...s,visited:{},favorites:{},notes:{},checked:{...s.checked}};for(const field of ['visited','favorites'])for(const [k,v] of Object.entries(s[field]||{}))if(stopMigration[k])out[field][stopMigration[k]]=v;const dayMap={1:3,2:2,3:4,4:5,5:6,6:1};for(const [k,v] of Object.entries(s.notes||{}))if(dayMap[k])out.notes[dayMap[k]]=v;delete out.checked[5];delete out.checked[8];return out;}
 let storageOK=true;let state;try{const current=localStorage.getItem('beyond-coast-v6')||localStorage.getItem('beyond-coast-v5')||localStorage.getItem('beyond-coast-v4')||localStorage.getItem('beyond-coast-v3');const previous=localStorage.getItem('beyond-coast-v2');state=current?{...initial,...JSON.parse(current)}:previous?migrateV2(JSON.parse(previous)):{...initial};if(!current&&previous)localStorage.setItem('beyond-coast-v6',JSON.stringify(state));}catch(e){state={...initial};storageOK=false}
 function seedConfirmedVisits(s){
-  const confirmedDays=[['wednesdayVisitsRecorded',wednesdayStopKeys],['thursdayVisitsRecorded',thursdayStopKeys],['fridayVisitsRecorded',fridayStopKeys]];
+  const confirmedDays=[['wednesdayVisitsRecorded',wednesdayStopKeys],['thursdayVisitsRecorded',thursdayStopKeys],['fridayVisitsRecorded',fridayStopKeys],['fridayLaConchaRecorded',['4-laconcha']]];
   const pending=confirmedDays.filter(([marker])=>!s[marker]);
   if(!pending.length)return false;
   s.visited={...s.visited};
