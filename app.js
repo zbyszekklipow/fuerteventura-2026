@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const wednesdayStopKeys=['2-0','2-1','2-3','2-sica','2-paj','2-tisc'];
 const thursdayStopKeys=['3-tindaya','3-colorada','3-3','3-popcity','3-4'];
 const fridayStopKeys=['4-0','4-lagunitas','4-martino','4-laconcha','4-hotelbeach'];
-const saturdayStopKeys=['5-4','5-2','5-malpaso','5-1','5-0'];
+const saturdayStopKeys=['5-4','5-2','5-malpaso','5-arco','5-1','5-0'];
 const stopKey=(d,i)=>d.id===5?saturdayStopKeys[i]:d.id===4?fridayStopKeys[i]:d.id===2?wednesdayStopKeys[i]:d.id===3?thursdayStopKeys[i]:d.id===6&&i===0?'6-esm':`${d.id}-${i}`;
 const checkKey=i=>[1,6,8].includes(i)?`plan-41-${i}`:i;
 const initial={filmVisited:{},checked:{},visited:{},favorites:{},expenses:[],notes:{},budget:450};

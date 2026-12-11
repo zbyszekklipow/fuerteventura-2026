@@ -7,7 +7,7 @@ const tripToday=(()=>{
  };
  const priorities={
   1:'Odbiór CICAR o 09:30. Uzgodnijcie wcześniejszy sobotni zwrot auta.',
-  5:'Priorytet: Las Peñitas i kapliczka. Ajuy tylko przy bezpiecznym dojściu do jaskiń; panoramy zależą od widoczności.',
+  5:'Priorytet: Las Peñitas i kapliczka. Arco po kapliczce tylko przy bezpiecznym dojściu. Jaskinie i panoramy zależą od warunków.',
   6:'Bez wynajętego auta. Cofete tylko z potwierdzonym osobnym transportem.'
  };
  const travelStart='2026-12-07',travelEnd='2026-12-14';

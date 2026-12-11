@@ -102,6 +102,7 @@ const places={
   "tisc": ["Wiatrak · Tiscamanita", 28.3531, -14.0353],
   "vega": ["Kościół w Vega de Río Palmas · okolica postoju", 28.39303, -14.07151],
   "naturaleza": ["Casa Naturaleza · dojście", 28.39409, -14.08668],
+  "arco": ["Arco de las Peñitas · tylko pieszo", 28.39174, -14.10414],
   "malpaso": ["Kapliczka Malpaso · Las Peñitas", 28.38881, -14.10289],
   "paj": [
     "Pájara",
@@ -547,7 +548,7 @@ const days=[
     "walk": "Las Peñitas: ok. 7 km z kościoła w Vega",
     "color": "#956945",
     "photo": "aju",
-    "summary": "Ajuy → Risco de las Peñas → wąwóz i kapliczka Las Peñitas → Betancuria → Guise y Ayose. Pełna pętla z kolacją w hotelu; auto oddajecie w niedzielę.",
+    "summary": "Ajuy → Risco de las Peñas → wąwóz i kapliczka Las Peñitas (opcjonalnie Arco) → Betancuria → Guise y Ayose. Pełna pętla z kolacją w hotelu; auto oddajecie w niedzielę.",
     "route": [
       "h",
       "paj",
@@ -575,11 +576,17 @@ const days=[
         "malpaso",
         "11:45–13:45 · priorytet, czas orientacyjny",
         "Barranco de las Peñitas: wąwóz i biała kapliczka",
-        "Postój na legalnym asfalcie przy kościele Nuestra Señora de la Peña w Vega de Río Palmas. Przejdźcie bezpiecznie przez FV‑30, idźcie w stronę Casa Naturaleza i dalej oznakowanym szlakiem ku zaporze. Biała Ermita de la Peña (Malpaso) leży za zaporą; kadr z kamiennych schodów pokazuje kapliczkę między skałami. Na trasie warto też sfotografować palmy przy Casa Naturaleza i warstwy skał z bezpiecznego miejsca na szlaku. Od kościoła liczcie około 7 km w obie strony i 2–2,5 h ze zdjęciami; 3,5–4 km to krótszy wariant od okolicy Casa Naturaleza, tylko jeśli znajdziecie legalny asfaltowy postój. Nie jedźcie na gruntowy „Parking Ermita”, nie wchodźcie na krawędź zapory. Skalny łuk Arco nie jest częścią trasy."
+        "Postój na legalnym asfalcie przy kościele Nuestra Señora de la Peña w Vega de Río Palmas. Przejdźcie bezpiecznie przez FV‑30, idźcie w stronę Casa Naturaleza i dalej oznakowanym szlakiem ku zaporze. Biała Ermita de la Peña (Malpaso) leży za zaporą; kadr z kamiennych schodów pokazuje kapliczkę między skałami. Na trasie warto też sfotografować palmy przy Casa Naturaleza i warstwy skał z bezpiecznego miejsca na szlaku. Od kościoła liczcie około 7 km w obie strony i 2–2,5 h ze zdjęciami; 3,5–4 km to krótszy wariant od okolicy Casa Naturaleza, tylko jeśli znajdziecie legalny asfaltowy postój. Nie jedźcie na gruntowy „Parking Ermita”, nie wchodźcie na krawędź zapory. Skalny łuk Arco jest osobnym, opcjonalnym podejściem po kapliczce."
+      ],
+      [
+        "arco",
+        "Po kapliczce · opcjonalnie",
+        "Arco de las Peñitas: skalny łuk na zdjęcia",
+        "Zostawcie auto w Vega. Od kapliczki przejdźcie w stronę starych zabudowań; od nich ostatnie ok. 600 m prowadzi po skałach, poza wygodnym szlakiem. Od kapliczki doliczcie ok. 2 km w obie strony i 60–90 min ze zdjęciami. Idźcie tylko, jeśli dojście jest dozwolone, skały są suche, widoczność dobra i oboje czujecie się pewnie. Nie podchodźcie do krawędzi dla zdjęcia. Jeżeli warunki nie pozwalają, wybierzcie kadr na kapliczkę z bezpiecznego miejsca."
       ],
       [
         "bet",
-        "14:15–15:30 · po wąwozie",
+        "Od 14:15 · po wąwozie lub łuku",
         "Betancuria: centrum i Santa María",
         "Parking miejski przy Calle Roberto Roldán 20: wybierzcie miejsce na utwardzonej asfaltowej części. Przejdźcie przez plac, boczne uliczki i zobaczcie Santa María z zewnątrz. Przy mocnej calimie zamiast panoramy możecie zajrzeć do muzeum archeologicznego."
       ],
@@ -608,11 +615,15 @@ const days=[
         "Vega de Río Palmas → Casa Naturaleza → Las Peñitas i kapliczka Malpaso. Jeśli potrzeba, doliczcie do 30 min na szlak i zdjęcia."
       ],
       [
-        "14:15–15:30",
-        "Betancuria: centrum i Santa María; czas przesuńcie, jeśli wąwóz potrwa dłużej"
+        "Po kapliczce · +60–90 min",
+        "Arco de las Peñitas, tylko przy odpowiednich warunkach. W razie poślizgu skróćcie panoramy lub wizytę w Betancurii."
       ],
       [
-        "15:45–16:05",
+        "Od 14:15 · orientacyjnie",
+        "Betancuria: centrum i Santa María. Przesuńcie lub skróćcie wizytę, jeśli dołożycie łuk."
+      ],
+      [
+        "15:45–16:05 · orientacyjnie",
         "Guise y Ayose, jeśli jest widoczność i zapas"
       ],
       [
@@ -622,7 +633,7 @@ const days=[
     ],
     "note": "Jeździcie i parkujecie wyłącznie na asfalcie. Zabierzcie wodę i prowiant, bez powrotu do hotelu na obiad. Sobotniego zwrotu auta nie ma; według Waszej aktualizacji oddajecie je w niedzielę.",
     "guide": [
-      "Zachowajcie Las Peñitas z kapliczką jako priorytet, zwłaszcza jeśli Ajuy zajmie więcej czasu.",
+      "Las Peñitas i kapliczka to priorytet. Jeśli dojście jest bezpieczne, po kapliczce możecie dodać Arco; skróćcie panoramy zamiast przyspieszać na skałach.",
       "Rano sprawdźcie fale i oznakowanie w Ajuy, widoczność przy calimie oraz stan szlaku. Podane pory są orientacyjne.",
       "Jeśli jaskinie zamknięte, zostańcie na bezpiecznej części ścieżki nad klifami. Jeśli panoramy zasłania pył, skróćcie postoje widokowe i zajrzyjcie do muzeum w Betancurii. Przy dużym zapyleniu nie forsujcie marszu."
     ],
@@ -638,6 +649,14 @@ const days=[
       [
         "Oficjalny szlak SL‑FV 27 ↗",
         "https://mapas.fuerteventuraturismo.es/es/fuerteventura-turismo/resource/sl-fv-27-vega-de-rio-palmas-presa-de-las-penitas"
+      ],
+      [
+        "Arco: opis dodatkowego dojścia ↗",
+        "https://www3.gobiernodecanarias.org/medusa/ecoescuela/recursosdigitales/files/formidable/6/cd-04-0000016-recorrido-fuerteventura.pdf#page=10"
+      ],
+      [
+        "Arco de las Peñitas · pinezka ↗",
+        "https://www.google.com/maps/search/?api=1&query=Arco+de+las+Pe%C3%B1itas%2C+Fuerteventura"
       ],
       [
         "Parking miejski w Betancurii ↗",
