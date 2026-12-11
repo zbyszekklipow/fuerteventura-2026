@@ -451,7 +451,7 @@ const days=[
     "color": "#397f88",
     "photo": "lob",
     "completed": true,
-    "summary": "Prom 11:15 na Lobos, pełna pętla piesza przez El Puertito i Las Lagunitas do latarni, powrót promem 14:20 i kąpiel w oceanie przy hotelu.",
+    "summary": "Prom 11:15 na Lobos, pełna pętla piesza przez El Puertito i Las Lagunitas do latarni, powrót przez Playa de la Concha i prom o 14:20 i kąpiel w oceanie przy hotelu.",
     "route": [
       "h",
       "port",
@@ -459,6 +459,7 @@ const days=[
       "lob",
       "lagunitas",
       "martino",
+      "lc",
       "lobpier",
       "port",
       "h",
@@ -481,7 +482,13 @@ const days=[
         "martino",
         "Północ wyspy",
         "Faro de Punta Martiño",
-        "Dotarliśmy do latarni, a do przystani wróciliśmy drugim szlakiem, zamykając pętlę."
+        "Dotarliśmy do latarni, a do przystani wróciliśmy drugim szlakiem przez Playa de la Concha."
+      ],
+      [
+        "lc",
+        "W drodze powrotnej",
+        "Playa de la Concha (La Calera)",
+        "Odwiedziliśmy plażę w drodze z latarni do przystani."
       ],
       [
         "hotelBeach",
@@ -505,7 +512,7 @@ const days=[
       ],
       [
         "Na wyspie",
-        "Przystań → El Puertito → Las Lagunitas → Faro de Punta Martiño → drugim szlakiem do przystani"
+        "Przystań → El Puertito → Las Lagunitas → Faro de Punta Martiño → Playa de la Concha → przystań"
       ],
       [
         "14:20",
