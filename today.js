@@ -3,11 +3,11 @@ const tripToday=(()=>{
  const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const times={
   1:[['09:30','Odbiór samochodu','cicar'],['10:00','Oasis Wildlife','zoo'],['15:30','Spacer w La Lajita','laj'],['16:30','Opcja A: La Pared i zachód słońca','par'],['19:00','Opcja B: procesja zamiast zachodu','laj']],
-  5:[['09:00','Punkt widokowy Guise y Ayose','gui'],['09:25','Betancuria','bet'],['11:10','Parking przy wjeździe do Ajuy','aju'],['12:05','Czas ruszyć z Ajuy do Costa Calma','cicar'],['13:15','Planowany zwrot samochodu','cicar']]
+  5:[['08:15','Wyjazd z hotelu','h'],['09:15','Ajuy · punkt orientacyjny przy Calle El Mero','aju'],['11:10','Mirador Risco de las Peñas','pen'],['11:45','Vega de Río Palmas · start do Las Peñitas','vega'],['14:15','Parking miejski w Betancurii','bet'],['15:45','Guise y Ayose','gui'],['16:05','Powrót do hotelu','h']]
  };
  const priorities={
   1:'Odbiór CICAR o 09:30. Uzgodnijcie wcześniejszy sobotni zwrot auta.',
-  5:'Wyjedźcie z Ajuy najpóźniej o 12:05. Cel: CICAR około 13:15, po uzgodnieniu.',
+  5:'Priorytet: Las Peñitas i kapliczka. Ajuy tylko przy bezpiecznym dojściu do jaskiń; panoramy zależą od widoczności.',
   6:'Bez wynajętego auta. Cofete tylko z potwierdzonym osobnym transportem.'
  };
  const travelStart='2026-12-07',travelEnd='2026-12-14';
