@@ -3,12 +3,10 @@ const tripToday=(()=>{
  const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const times={
   1:[['09:30','Odbiór samochodu','cicar'],['10:00','Oasis Wildlife','zoo'],['15:30','Spacer w La Lajita','laj'],['16:30','Opcja A: La Pared i zachód słońca','par'],['19:00','Opcja B: procesja zamiast zachodu','laj']],
-  4:[['09:20','Parking przy porcie Corralejo','port'],['09:40','Dojście do terminala Nortour','pier'],['10:00','Planowany rejs na Lobos','lobpier'],['14:20','Planowany prom z Lobos','lobpier'],['15:15','Opcjonalnie: spacer do Punta Elena','pop']],
   5:[['09:00','Punkt widokowy Guise y Ayose','gui'],['09:25','Betancuria','bet'],['11:10','Parking przy wjeździe do Ajuy','aju'],['12:05','Czas ruszyć z Ajuy do Costa Calma','cicar'],['13:15','Planowany zwrot samochodu','cicar']]
  };
  const priorities={
   1:'Odbiór CICAR o 09:30. Uzgodnijcie wcześniejszy sobotni zwrot auta.',
-  4:'Sprawdźcie bilety, pozwolenie i warunki na morzu. Powrót 14:20 w obu wariantach.',
   5:'Wyjedźcie z Ajuy najpóźniej o 12:05. Cel: CICAR około 13:15, po uzgodnieniu.',
   6:'Bez wynajętego auta. Cofete tylko z potwierdzonym osobnym transportem.'
  };
@@ -25,7 +23,6 @@ const tripToday=(()=>{
   }
   if(d.completed)return {kind:'day',day:d.id,title:'Tak minął dzień',detail:d.summary,url:'#dzien-'+d.id,action:'Zobacz przebieg dnia'};
   if(d.id===6)return {kind:'day',day:d.id,title:'Cofete albo Costa Calma',detail:priorities[6],url:'#dzien-6',action:'Zobacz oba warianty'};
-  if(d.id===4 && time<='11:15')return {kind:'day',day:d.id,title:'Lobos: prom 10:00 albo 11:15',detail:priorities[4],url:'#dzien-4',action:'Zobacz oba warianty'};
   const n=times[d.id]?.find(([t])=>t>=time);
   if(!n)return {kind:'day',day:d.id,title:'Na dziś nie ma już punktów z godziną',detail:'Zobaczcie cały dzień lub zapiszcie, co chcielibyście zapamiętać.',url:'#dzien-'+d.id,action:'Otwórz plan dnia'};
   const [next,title,id]=n;

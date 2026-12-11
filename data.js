@@ -65,6 +65,9 @@ const places={
     28.736,
     -13.818
   ],
+  "lagunitas": ["Las Lagunitas, Islote de Lobos", 28.74794, -13.81595],
+  "martino": ["Faro de Punta Martiño, Islote de Lobos", 28.76483, -13.81490],
+  "hotelBeach": ["Plaża w okolicy hotelu · Costa Calma (obszar)", 28.159, -14.226],
   "lc": [
     "Playa de la Concha, Isla de Lobos",
     28.742,
@@ -440,83 +443,72 @@ const days=[
     "id": 4,
     "date": "2026-12-11",
     "weekday": "Piątek",
-    "title": "Isla de Lobos",
+    "title": "Dookoła Lobos i kąpiel w Costa Calma",
     "en": "A little island escape",
-    "area": "Północ · 170–190 km + rejs",
-    "drive": "3–3,5 h",
-    "walk": "5–8 km + opcja",
+    "area": "Lobos i Costa Calma",
+    "drive": "Corralejo i powrót do hotelu",
+    "walk": "Pętla szlakami Lobos",
     "color": "#397f88",
     "photo": "lob",
-    "summary": "Parkuj przy porcie, prom na Lobos, spacer po wysepce. Po powrocie Punta Elena bez szutru.",
+    "completed": true,
+    "summary": "Prom 11:15 na Lobos, pełna pętla piesza przez El Puertito i Las Lagunitas do latarni, powrót promem 14:20 i kąpiel w oceanie przy hotelu.",
     "route": [
       "h",
       "port",
-      "h"
+      "lobpier",
+      "lob",
+      "lagunitas",
+      "martino",
+      "lobpier",
+      "port",
+      "h",
+      "hotelBeach"
     ],
     "stops": [
       [
         "lob",
         "Po przypłynięciu",
         "El Puertito",
-        "Turkusowe baseny i domki rybackie."
+        "Od przystani ruszyliśmy pieszo przez rybacką osadę El Puertito."
       ],
       [
-        "lc",
-        "Po El Puertito",
-        "Playa de la Concha",
-        "Zatoka u podnóża wulkanu."
+        "lagunitas",
+        "Dalej na szlaku",
+        "Las Lagunitas",
+        "Szliśmy dalej wzdłuż wschodniej części wyspy przez Las Lagunitas w stronę latarni."
       ],
       [
-        "lv",
-        "Opcjonalnie",
-        "Montaña La Caldera",
-        "Wejście, jeśli czas i warunki pozwolą."
+        "martino",
+        "Północ wyspy",
+        "Faro de Punta Martiño",
+        "Dotarliśmy do latarni, a do przystani wróciliśmy drugim szlakiem, zamykając pętlę."
       ],
       [
-        "port",
-        "Przed i po rejsie",
-        "Corralejo",
-        "Zostaw auto na parkingu portowym; idź do terminala Nortour przy Muelle de Corralejo, naprzeciw baru Lonja."
-      ],
-      [
-        "pop",
-        "15:15–17:30",
-        "Punta Elena / Rocky Point",
-        "Alternatywa dla Bajo de la Burra: spacer z Corralejo bez wjazdu na szuter. Nie zabieraj kamyków."
+        "hotelBeach",
+        "Po powrocie do hotelu",
+        "Costa Calma – kąpiel w oceanie",
+        "Z Corralejo pojechaliśmy prosto do hotelu. Dzień zakończyliśmy kąpielą na pobliskiej plaży."
       ]
     ],
     "timeline": [
       [
-        "09:20–09:40",
-        "Wariant A: zostawcie auto w rejonie portu; wejście do 09:50"
-      ],
-      [
-        "10:00",
-        "Wariant A: prom i dłuższy spacer na Lobos"
-      ],
-      [
-        "do 10:55",
-        "Wariant B: bądźcie w porcie; wejście do 11:05"
-      ],
-      [
         "11:15",
-        "Wariant B: prom, potem El Puertito i La Concha bez gonitwy"
+        "Prom z Corralejo na Islote de Lobos"
+      ],
+      [
+        "Na wyspie",
+        "Przystań → El Puertito → Las Lagunitas → Faro de Punta Martiño → drugim szlakiem do przystani"
       ],
       [
         "14:20",
-        "Prom powrotny w obu wariantach; bądźcie na przystani przed 14:10"
+        "Prom z Lobos do Corralejo"
       ],
       [
         "Po powrocie",
-        "Lunch w Corralejo i spacer do Punta Elena, jeśli macie siłę"
+        "Prosto do hotelu w Costa Calma i kąpiel w oceanie na pobliskiej plaży"
       ]
     ],
-    "note": "10:00 lub 11:15 w obiegu Nortour, w obu wariantach powrót o 14:20. To rozkład, nie rezerwacja. Sprawdźcie dostępność, pozwolenie i status rejsu. Zabierzcie wodę, buty z przyczepną podeszwą i wiatrówkę.",
-    "guide": [
-      "Na Lobos: El Puertito i La Concha. Na La Caldera wchodźcie tylko przy dobrej pogodzie i zapasie do promu.",
-      "Sprawdźcie rejs w obie strony, zezwolenie i warunki na morzu. Nortour jest przy wejściu do portu w Corralejo, naprzeciw La Lonja; sprawdźcie punkt na bilecie.",
-      "Bez rejsu: Corralejo i Punta Elena lub punkty odłożone z czwartku. Nie jedźcie wypożyczonym autem na szuter do Popcorn Beach."
-    ]
+    "note": "Zapis faktycznej trasy z 11 grudnia. Po rejsie wróciliśmy od razu do Costa Calma, bez dodatkowych przystanków."
   },
   {
     "id": 5,
