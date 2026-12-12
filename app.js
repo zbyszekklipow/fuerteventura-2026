@@ -11,7 +11,7 @@ const stopMigration={"1-0": "3-0", "1-1": "3-1", "1-2": "3-2", "1-3": "3-3", "1-
 function migrateV2(s){const out={...initial,...s,visited:{},favorites:{},notes:{},checked:{...s.checked}};for(const field of ['visited','favorites'])for(const [k,v] of Object.entries(s[field]||{}))if(stopMigration[k])out[field][stopMigration[k]]=v;const dayMap={1:3,2:2,3:4,4:5,5:6,6:1};for(const [k,v] of Object.entries(s.notes||{}))if(dayMap[k])out.notes[dayMap[k]]=v;delete out.checked[5];delete out.checked[8];return out;}
 let storageOK=true;let state;try{const current=localStorage.getItem('beyond-coast-v6')||localStorage.getItem('beyond-coast-v5')||localStorage.getItem('beyond-coast-v4')||localStorage.getItem('beyond-coast-v3');const previous=localStorage.getItem('beyond-coast-v2');state=current?{...initial,...JSON.parse(current)}:previous?migrateV2(JSON.parse(previous)):{...initial};if(!current&&previous)localStorage.setItem('beyond-coast-v6',JSON.stringify(state));}catch(e){state={...initial};storageOK=false}
 function seedConfirmedVisits(s){
-  const confirmedDays=[['wednesdayVisitsRecorded',wednesdayStopKeys],['thursdayVisitsRecorded',thursdayStopKeys],['fridayVisitsRecorded',fridayStopKeys],['fridayLaConchaRecorded',['4-laconcha']]];
+  const confirmedDays=[['wednesdayVisitsRecorded',wednesdayStopKeys],['thursdayVisitsRecorded',thursdayStopKeys],['fridayVisitsRecorded',fridayStopKeys],['fridayLaConchaRecorded',['4-laconcha']],['saturdayVisitsRecorded',saturdayStopKeys]];
   const pending=confirmedDays.filter(([marker])=>!s[marker]);
   if(!pending.length)return false;
   s.visited={...s.visited};
