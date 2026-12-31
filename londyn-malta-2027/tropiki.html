@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#142d34">
+<title>Tropical Islands · Winter Escape</title>
+<style>
+:root{color-scheme:light;--ink:#172e35;--muted:#526963;--paper:#f7f5ef;--green:#086d65;--rule:#d8dfd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto}
+header{background:#152e35;color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{font-size:20px;font-weight:800;letter-spacing:-1px}.brand i{font-style:normal;color:#e3ba80}
+a{color:var(--green);text-underline-offset:3px}header a{color:white;font-size:14px}
+.hero{padding:42px 0 32px}.kicker{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(48px,8vw,88px);letter-spacing:-.05em;margin:8px 0 10px}h1 em{color:var(--green)}h2{font-size:30px;margin:0 0 14px}h3{font-size:23px;margin:0 0 12px}
+p{margin:8px 0 14px}.grid,.routes{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+.card{border:1px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,30px);background:white;min-width:0}
+.summary{background:#173c3e;color:white}.summary h2{color:#e7ca95}.summary small{color:#d8e6e1}
+.total{font:500 clamp(31px,5vw,52px)/1.2 Georgia,serif;margin:8px 0 18px;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:650;margin-bottom:5px}select{width:100%;font:inherit;border:1px solid #9faea5;border-radius:8px;background:white;color:var(--ink);padding:10px;margin-bottom:12px}
+input{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #ffffff3d;padding:7px 0}.line b{text-align:right}
+small,.note{font-size:13px;color:var(--muted)}section{margin-bottom:26px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--muted)}tr.selected td{background:#e2eee5;font-weight:700}
+.button{display:inline-block;background:var(--green);color:white;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:700;margin:3px 4px 4px 0}
+footer{padding:18px 0 30px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}footer a{display:inline-block;margin:3px 12px 3px 0}a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c88639;outline-offset:3px}
+@media(max-width:680px){.grid,.routes{grid-template-columns:1fr}.hero{padding:28px 0 12px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">winter<i>escape.</i></span><a href="./">← Wybór wyjazdu</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="kicker">Brandenburgia · 6–10 stycznia 2027</span><h1>Tropical <em>Islands</em></h1>
+<p>Jeden dzień na basenach i w saunach. Wyjazd z Rokietnicy dla dwóch dorosłych.</p></div>
+<section class="grid" aria-label="Kalkulator kosztów">
+<div class="card"><h2>Zaplanuj dzień</h2>
+<label for="date">Termin wyjazdu</label><select id="date"><option value="6">Środa, 6 stycznia</option><option value="7">Czwartek, 7 stycznia</option><option value="8" selected>Piątek, 8 stycznia</option><option value="9">Sobota, 9 stycznia</option><option value="10">Niedziela, 10 stycznia</option></select>
+<label for="mode">Dojazd w obie strony</label><select id="mode"><option value="car">Samochód</option><option value="train">Pociąg i autobus parku</option></select>
+<label><input id="meal" type="checkbox" checked> Dolicz obiad i wodę dla dwóch osób</label></div>
+<div class="card summary" aria-live="polite" aria-atomic="true"><h2>Budżet dla dwóch osób</h2><div class="total" id="total">ok. 1048 zł</div>
+<div class="line"><span>Baseny i sauna</span><b id="ticket">514 zł</b></div>
+<div class="line"><span id="transport-label">Paliwo, A2 i parking</span><b id="transport">379 zł</b></div>
+<div class="line"><span>Obiad i woda</span><b id="food">155 zł</b></div>
+<small>Kwoty orientacyjne, zaokrąglone do pełnych złotych.</small><p><a class="button" href="./#porownaj">Porównaj z Londynem i Maltą →</a></p></div></section>
+<section class="card"><h2>Ceny biletów z sauną</h2><p>Najtaniej wypada piątek. Środa i czwartek kosztują tylko 2 € więcej za parę.</p>
+<table><thead><tr><th>Termin</th><th>Za 2 osoby</th><th>W złotych</th></tr></thead><tbody>
+<tr data-day="6"><td>Śr. 6 stycznia</td><td>117,80 €</td><td>523 zł</td></tr>
+<tr data-day="7"><td>Czw. 7 stycznia</td><td>117,80 €</td><td>523 zł</td></tr>
+<tr data-day="8" class="selected"><td>Pt. 8 stycznia</td><td>115,80 €</td><td>514 zł</td></tr>
+<tr data-day="9"><td>Sob. 9 stycznia</td><td>123,80 €</td><td>550 zł</td></tr>
+<tr data-day="10"><td>Niedz. 10 stycznia</td><td>119,80 €</td><td>532 zł</td></tr></tbody></table>
+<p class="note">Ceny online sprawdzone 31.12.2026 przy kursie 4,44 zł za euro. Bilet Tropics &amp; Sauna obejmuje strefę tropikalną, sauny i AMAZONIĘ. Wstęp dzienny od 8:00 do 23:30. Godziny poszczególnych atrakcji mogą się różnić.</p>
+<a class="button" href="https://www.tropical-islands.de/en/allgemeine-tickets/online-ticket-tropen-sauna/select-visitors">Sprawdź bilety na stronie parku ↗</a></section>
+<section><h2>Jak dojechać</h2><div class="routes">
+<article class="card"><h3>Samochodem · 3–3,5 godz.</h3><p>Z Rokietnicy drogą S11 do węzła Poznań Zachód, potem A2 do Świecka. Cel nawigacji to <strong>Tropical-Islands-Allee 1, 15910 Krausnick</strong>.</p>
+<p><strong>Proponowany plan</strong><br>6:30 wyjazd · około 10:00 wejście<br>19:00 wyjazd z parku · 22:00–22:30 powrót</p>
+<p class="note">Założenia dla auta benzynowego: 520 km łącznie, 7,5 l/100 km i 5,90 zł/l. Paliwo ok. 230 zł, A2 118 zł, parking P2 lub P3 7 € za dobę. Parking P1 bliżej hali kosztuje 8 €.</p>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Rokietnica%2C+Wielkopolskie%2C+Polska&amp;destination=Tropical+Islands%2C+Krausnick%2C+Germany&amp;travelmode=driving">Otwórz trasę w Google Maps ↗</a></article>
+<article class="card"><h3>Komunikacją · 4,5–5 godz.</h3><p>Z Rokietnicy pociągiem do <strong>Poznania Głównego</strong>. Dalej pociągiem do <strong>Berlin Ostbahnhof</strong> i regionalnym do stacji <strong>Brand Tropical Islands</strong>.</p><p>Ze stacji do wejścia dowozi bezpłatny autobus parku. Godziny powrotnego autobusu i ostatnich pociągów warto sprawdzić razem.</p>
+<p class="note">Dojazd dla pary w obie strony oszacowano na 695–1195 zł. Cena zależy od połączenia i dostępnej taryfy. Czas w nagłówku dotyczy jednej strony.</p>
+<a href="https://int.bahn.de/en">Sprawdź rozkład pociągów ↗</a> · <a href="https://www.tropical-islands.de/en/planen-sie-ihren-besuch/relevante-informationen/anfahrt">Autobus i parking ↗</a></article></div></section>
+<footer>Podstawy kalkulacji<br><a href="https://www.tropical-islands.de/en/preise-oeffnungszeiten/preise">Cennik parku</a><a href="https://mobility.autopay.pl/a2">Opłaty na A2</a><a href="https://www.rome2rio.com/pl/s/Pozna%C5%84/Tropical-Islands">Szacunek kosztu kolei</a><a href="https://podroze.onet.pl/ciekawe/spedzilam-dobe-w-niemieckich-tropikach-zaskoczenie-przyszlo-przy-placeniu/3q1n388">Przykładowe ceny posiłku</a></footer>
+</main>
+<script src="trip-options.js"></script><script>
+const byId=id=>document.getElementById(id);
+const dayField=byId("date"), modeField=byId("mode"), foodField=byId("meal");
+const choices=getChoices();
+dayField.value=choices.day;
+modeField.value=choices.mode;
+foodField.checked=choices.food;
+function renderBudget() {
+  const trip=parkEstimate(dayField.value,modeField.value,foodField.checked);
+  byId("ticket").textContent=PLN(trip.admission);
+  byId("transport-label").textContent=modeField.value==="car"?"Paliwo, A2 i parking":"Bilety na przejazdy";
+  byId("transport").textContent=costRange(trip.low,trip.high);
+  byId("food").textContent=PLN(trip.food);
+  byId("total").textContent="ok. "+costRange(trip.min,trip.max);
+  for(const row of document.querySelectorAll("[data-day]")) row.classList.toggle("selected",row.dataset.day===dayField.value);
+}
+for (const field of [dayField,modeField,foodField]) field.addEventListener("change",()=>{
+  rememberChoices({day:Number(dayField.value), mode:modeField.value, food:foodField.checked});
+  renderBudget();
+});
+renderBudget();
+</script></body></html>
